@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Projeto Pig — IFPR Campus Assis Chateaubriand (IF TECH / IFAGROTECH 2026)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* =========================================================================
-       DESIGN TOKENS: TEMA ESCURO (PADRÃO) E TEMA CLARO NA PALETA VERDINHO
-       Sem tons marrons/âmbar; animais ilustrados em tons quentes (terracota/creme)
-       ========================================================================= */
-    :root,
-    html[data-theme="dark"] {
+    :root, html[data-theme="dark"] {
       --bg-page: #06130d;
       --bg-elevated: #0b1f16;
       --bg-surface: #0f291d;
@@ -61,31 +56,30 @@
       --shadow-card: 0 10px 24px -12px rgba(6, 78, 59, 0.16);
     }
 
-    *, *::before, *::after {
+    *, ::before, ::after {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
       scroll-behavior: smooth;
+      font-size: 16px;
     }
 
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.6;
+      line-height: 1.55;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s, color 0.25s;
     }
 
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* =========================================================================
-       LAYOUT E COMPONENTES DE SUPERFICIE
-       ========================================================================= */
     .container {
       width: 100%;
       max-width: 1160px;
@@ -101,12 +95,156 @@
       }
     }
 
+    /* =========================================================================
+       CABEÇALHO E NAVEGAÇÃO MOBILE-FIRST
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(11, 31, 22, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    html[data-theme="light"] .site-header {
+      background-color: rgba(230, 246, 237, 0.92);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      flex: 1;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 0.65rem;
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Navegação deslizável no mobile */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+      margin-left: -1rem;
+      margin-right: -1rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: 0.18s;
+    }
+
+    .nav-tab:hover {
+      background-color: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    .nav-tab[aria-current="page"] {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    @media (min-width: 900px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .header-top-row {
+        width: auto;
+        flex: initial;
+      }
+      .nav-tabs {
+        margin: 0;
+        padding: 0;
+      }
+      .nav-tab {
+        background-color: transparent;
+        border-color: transparent;
+      }
+    }
+
+    /* =========================================================================
+       CARDS, BOTÕES E COMPONENTES
+       ========================================================================= */
     .card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 1rem;
+      padding: 1.1rem;
       box-shadow: var(--shadow-card);
-      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.35rem;
+      }
     }
 
     .card-inset {
@@ -118,14 +256,26 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.28rem 0.7rem;
+      gap: 0.35rem;
+      padding: 0.26rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       background-color: var(--accent-soft);
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .badge-safe {
+      background-color: var(--safe-soft);
+      border-color: var(--safe-border);
+      color: var(--safe-text);
     }
 
     .btn {
@@ -133,15 +283,22 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.6rem 1rem;
+      padding: 0.65rem 1rem;
+      min-height: 44px; /* Área de toque ideal para mobile */
       border-radius: 0.75rem;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
       text-decoration: none;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
-      white-space: nowrap;
+      text-align: center;
+      transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.12s;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      min-height: 36px;
+      font-size: 0.78rem;
     }
 
     .btn:active {
@@ -175,85 +332,35 @@
       border-color: var(--accent);
     }
 
-    /* =========================================================================
-       CABEÇALHO E NAVEGAÇÃO SUPERIOR SEM CORTES
-       ========================================================================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(10px);
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-top: 0.75rem;
-      padding-bottom: 0.75rem;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 2.35rem;
-      height: 2.35rem;
-      border-radius: 0.7rem;
-      background-color: var(--accent);
-      color: var(--accent-contrast);
+    /* Grade de botões responsiva para celular */
+    .btn-group-responsive {
       display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-      flex-shrink: 0;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      width: 100%;
     }
 
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.35rem;
+    @media (min-width: 540px) {
+      .btn-group-responsive {
+        display: flex;
+        flex-wrap: wrap;
+        width: auto;
+      }
     }
 
-    .nav-tab {
-      padding: 0.45rem 0.75rem;
-      border-radius: 0.65rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background-color: transparent;
-      color: var(--text-secondary);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .nav-tab:hover {
-      background-color: var(--accent-soft);
-      color: var(--text-primary);
-    }
-
-    .nav-tab[aria-selected="true"] {
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-      border-color: var(--accent);
-    }
-
-    /* =========================================================================
-       SEÇÕES E GRADE RESPONSIVA
-       ========================================================================= */
     .section-block {
-      padding-top: 2.75rem;
-      padding-bottom: 2.75rem;
+      padding-top: 2rem;
+      padding-bottom: 2.25rem;
       border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 96px;
+    }
+
+    @media (min-width: 768px) {
+      .section-block {
+        padding-top: 2.75rem;
+        padding-bottom: 2.75rem;
+        scroll-margin-top: 76px;
+      }
     }
 
     .section-block.is-hidden-view {
@@ -261,87 +368,106 @@
     }
 
     .section-kicker {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-bright);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .section-title {
-      margin: 0 0 0.65rem 0;
-      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.35rem, 4.5vw, 2.05rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
       color: var(--text-primary);
     }
 
     .section-lead {
-      margin: 0 0 1.5rem 0;
-      font-size: 0.98rem;
+      margin: 0 0 1.35rem;
+      font-size: 0.94rem;
       color: var(--text-secondary);
       max-width: 72ch;
     }
 
+    /* Grids Responsivos */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.15rem;
+      gap: 0.9rem;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-4 {
+        gap: 1rem;
+      }
+    }
+
+    @media (min-width: 820px) {
       .grid-2 {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
       }
       .grid-3 {
         grid-template-columns: repeat(3, 1fr);
+        gap: 1.15rem;
       }
       .grid-4 {
         grid-template-columns: repeat(4, 1fr);
       }
     }
 
+    .metric-card {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
     .metric-value {
-      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-size: clamp(1.15rem, 3.8vw, 1.8rem);
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1.15;
+      word-break: break-word;
     }
 
     .metric-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-secondary);
       margin-top: 0.25rem;
     }
 
     .metric-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       margin-top: 0.2rem;
+      line-height: 1.35;
     }
 
-    /* =========================================================================
-       ANIMAÇÕES DA PORCA (LEVANTANDO / DEITANDO), JATO DE AR E LEITÃOZINHO
-       ========================================================================= */
+    /* Palco da Animação SVG */
     .stage-box {
       background-color: var(--bg-inset);
       border: 1px solid var(--border-strong);
-      border-radius: 1rem;
-      padding: 0.75rem;
+      border-radius: 0.9rem;
+      padding: 0.45rem;
       overflow: hidden;
     }
 
@@ -349,10 +475,9 @@
       width: 100%;
       height: auto;
       display: block;
-      max-height: 320px;
+      max-height: 310px;
     }
 
-    /* Transicoes suaves para a porca levantando e deitando */
     #sowBodyGroup {
       transform-box: fill-box;
       transform-origin: 50% 80%;
@@ -362,13 +487,13 @@
     #sowLegsStanding {
       transform-box: fill-box;
       transform-origin: 50% 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s;
     }
 
     #sowLegsLying {
       transform-box: fill-box;
       transform-origin: 50% 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s;
     }
 
     #pigletGroup {
@@ -380,51 +505,55 @@
     #airJetPlume {
       transform-box: fill-box;
       transform-origin: left center;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.25s, transform 0.25s;
     }
 
     @keyframes airPulse {
-      0%, 100% {
-        transform: scaleX(0.96);
-      }
-      50% {
-        transform: scaleX(1.06);
-      }
+      0%, 100% { transform: scaleX(0.96); }
+      50% { transform: scaleX(1.06); }
     }
 
     .jet-active {
-      animation: airPulse 0.38s ease-in-out infinite;
+      animation: 0.38s ease-in-out infinite airPulse;
     }
 
-    /* =========================================================================
-       TABELA E BARRA DE STATUS DE CÓPIA
-       ========================================================================= */
+    /* Tabelas Responsivas */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.65rem;
+    }
+
     .data-table {
       width: 100%;
+      min-width: 340px;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
-    .data-table th,
-    .data-table td {
+    .data-table th, .data-table td {
       text-align: left;
-      padding: 0.65rem 0.75rem;
+      padding: 0.6rem 0.65rem;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .data-table th {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
+    /* Toast Notification */
     .toast-banner {
       position: fixed;
       bottom: 1rem;
-      right: 1rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
       z-index: 60;
-      max-width: min(92vw, 380px);
+      width: calc(100% - 2rem);
+      max-width: 380px;
       background-color: var(--bg-surface);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
@@ -433,15 +562,15 @@
       box-shadow: var(--shadow-card);
       font-size: 0.84rem;
       font-weight: 600;
+      text-align: center;
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
     .toast-banner.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
@@ -451,27 +580,27 @@
        ======================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#problematica" data-nav-view="all" data-scroll-target="top" class="brand-group" style="text-decoration: none; color: inherit;">
-        <div class="brand-mark mono" aria-hidden="true">PIG</div>
-        <div>
-          <div style="font-weight: 800; font-size: 0.98rem; line-height: 1.2;">Projeto Pig</div>
-          <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">
-            IFPR Campus Assis Chateaubriand • IF TECH / IFAGROTECH 2026
+      <div class="header-top-row">
+        <a href="#top" data-nav-view="all" data-scroll-target="top" class="brand-group">
+          <div class="brand-mark mono" aria-hidden="true">PIG</div>
+          <div style="min-width: 0;">
+            <div class="brand-title">Projeto Pig</div>
+            <div class="brand-subtitle mono">IFPR Assis Chateaubriand • IF TECH 2026</div>
           </div>
-        </div>
-      </a>
+        </a>
+
+        <button type="button" id="themeToggleBtn" class="btn btn-secondary btn-sm" aria-label="Alternar entre modo escuro e modo claro">
+          <span id="themeToggleLabel">Modo Claro</span>
+        </button>
+      </div>
 
       <nav class="nav-tabs" aria-label="Navegação principal do Projeto Pig">
         <a href="#top" class="nav-tab" data-nav-view="all" data-scroll-target="top" aria-current="page">Tudo</a>
         <a href="#problematica" class="nav-tab" data-nav-view="problematica" data-scroll-target="problematica">1. Problemática</a>
         <a href="#projeto" class="nav-tab" data-nav-view="projeto" data-scroll-target="projeto">2. O Projeto</a>
         <a href="#dados-treino" class="nav-tab" data-nav-view="dados-treino" data-scroll-target="dados-treino">3. Dados e Treino</a>
-        <a href="#equipe-referencias" class="nav-tab" data-nav-view="equipe-referencias" data-scroll-target="equipe-referencias">4. Equipe e Referências</a>
+        <a href="#equipe-referencias" class="nav-tab" data-nav-view="equipe-referencias" data-scroll-target="equipe-referencias">4. Equipe</a>
       </nav>
-
-      <button type="button" id="themeToggleBtn" class="btn btn-secondary" aria-label="Alternar entre modo escuro e modo claro">
-        <span id="themeToggleLabel">Modo Claro</span>
-      </button>
     </div>
   </header>
 
@@ -487,45 +616,45 @@
           O esmagamento de leitões pela matriz é uma das principais causas de mortalidade neonatal na suinocultura, com impactos diretos sobre o bem-estar animal e a produtividade das granjas. Reconhecer animais nas baias de maternidade envolve desafios como oclusão, variação de iluminação e objetos visualmente semelhantes a leitões, como lâmpadas de aquecimento e equipamentos.
         </p>
 
-        <div class="grid-4" style="margin-bottom: 1.25rem;">
-          <div class="card" style="padding: 1.1rem;">
+        <div class="grid-4" style="margin-bottom: 1.15rem;">
+          <div class="card metric-card">
             <div class="metric-value mono">33,8% a 55%</div>
             <div class="metric-label">Mortes antes do desmame</div>
-            <div class="metric-sub">Esmagamento pela matriz conforme o sistema de criação</div>
+            <div class="metric-sub">Esmagamento conforme o sistema de criação</div>
           </div>
-          <div class="card" style="padding: 1.1rem;">
+          <div class="card metric-card">
             <div class="metric-value mono">2º Lugar</div>
-            <div class="metric-label">Produtor de suínos no Brasil</div>
-            <div class="metric-sub">Paraná • 21,2% dos abates nacionais em 2025</div>
+            <div class="metric-label">Produtor no Brasil</div>
+            <div class="metric-sub">Paraná • 21,2% dos abates nacionais (2025)</div>
           </div>
-          <div class="card" style="padding: 1.1rem;">
+          <div class="card metric-card">
             <div class="metric-value mono">~950 mil</div>
-            <div class="metric-label">Maior rebanho suíno do Brasil</div>
+            <div class="metric-label">Maior rebanho do Brasil</div>
             <div class="metric-sub">Município de Toledo (IBGE, 2024)</div>
           </div>
-          <div class="card" style="padding: 1.1rem;">
-            <div class="metric-value mono">Ambiente Simulado</div>
-            <div class="metric-label">Validação laboratorial atual</div>
-            <div class="metric-sub">Testes em granja real pendentes após Comitê de Ética</div>
+          <div class="card metric-card">
+            <div class="metric-value mono">Simulado</div>
+            <div class="metric-label">Validação laboratorial</div>
+            <div class="metric-sub">Granja real pendente após Comitê de Ética</div>
           </div>
         </div>
 
         <div class="grid-2">
-          <div class="card" style="padding: 1.25rem;">
-            <h2 style="margin: 0 0 0.5rem 0; font-size: 1.08rem;">Gravidade do Problema Neonatal</h2>
-            <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">
+          <div class="card">
+            <h2 style="margin: 0 0 0.45rem 0; font-size: 1.05rem;">Gravidade do Problema Neonatal</h2>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
               O esmagamento pela matriz responde por <strong>33,8% a 55%</strong> das mortes de leitões antes do desmame, conforme o sistema de criação, sendo a principal causa de mortalidade nessa fase (MUNS; NUNTAPAITOON; TUMMARUK, 2016; LIU et al., 2022).
             </p>
           </div>
-          <div class="card" style="padding: 1.25rem;">
-            <h2 style="margin: 0 0 0.5rem 0; font-size: 1.08rem;">Contexto Regional do Paraná e Toledo</h2>
-            <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">
+          <div class="card">
+            <h2 style="margin: 0 0 0.45rem 0; font-size: 1.05rem;">Contexto Regional do Paraná e Toledo</h2>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
               O Paraná é o segundo maior produtor de suínos do país, responsável por <strong>21,2%</strong> dos abates nacionais em 2025, e o município de Toledo possui o maior rebanho suíno do Brasil, com cerca de <strong>950 mil cabeças</strong> (IBGE, 2024).
             </p>
           </div>
         </div>
 
-        <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem;">
+        <div class="btn-group-responsive" style="margin-top: 1.15rem;">
           <a href="#projeto" data-nav-view="projeto" data-scroll-target="projeto" class="btn btn-primary">Ir para 2. O Projeto</a>
           <a href="#dados-treino" data-nav-view="dados-treino" data-scroll-target="dados-treino" class="btn btn-secondary">Ir para 3. Dados e Treino</a>
         </div>
@@ -540,1022 +669,4 @@
         <div class="section-kicker mono">2. O Projeto</div>
         <h2 class="section-title">Visão Computacional em Hardware de Baixo Custo e Atuação Pneumática</h2>
         <p class="section-lead">
-          Desenvolvimento de um sistema de visão computacional para detecção de matrizes e leitões em baias de maternidade, rodando em hardware de baixo custo (Raspberry Pi) com acionamento de jatos de ar pela válvula quando houver risco de esmagamento. Quando a porca levanta — por exemplo, para comer — e volta a deitar, o sistema dispara o jato de ar para afastar o leitãozinho para a zona segura.
-        </p>
-
-        <div class="grid-2" style="margin-bottom: 1.25rem;">
-          <div class="card" style="padding: 1.25rem;">
-            <h3 style="margin: 0 0 0.65rem 0; font-size: 1.08rem;">Objetivos do Projeto</h3>
-            <ul style="margin: 0; padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.92rem;">
-              <li>Detectar o risco em tempo real e afastar o leitão antes que a porca deite;</li>
-              <li>Detectar porca e leitão pela câmera da baia de maternidade;</li>
-              <li>Acionar jatos de ar pela válvula quando houver risco de esmagamento;</li>
-              <li>Diminuir a taxa de mortalidade de leitões em baias de maternidade;</li>
-              <li>Rodar tudo em hardware de baixo custo (Raspberry Pi).</li>
-            </ul>
-          </div>
-
-          <div class="card" style="padding: 1.25rem;">
-            <h3 style="margin: 0 0 0.65rem 0; font-size: 1.08rem;">Modelos Sintéticos e Ambiente Controlado</h3>
-            <p style="margin: 0 0 0.6rem 0; font-size: 0.92rem; color: var(--text-secondary);">
-              A validação é realizada em ambiente laboratorial controlado, em uma baia experimental instrumentada com câmera e sistema de acionamento, utilizando modelos sintéticos:
-            </p>
-            <ul style="margin: 0; padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.92rem;">
-              <li><strong>Matriz impressa em plotter</strong> (tamanho e cor reais);</li>
-              <li><strong>Leitão impresso em 3D</strong> (tamanho e cor reais).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card" style="padding: 1.25rem;">
-          <h3 style="margin: 0 0 0.85rem 0; font-size: 1.08rem;">Arquitetura do Protótipo e Estado de Cada Etapa</h3>
-          <div class="grid-3">
-            <div class="card-inset" style="padding: 0.95rem;">
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">1. CÂMERA IP</div>
-              <div style="font-weight: 700; margin-top: 0.2rem;">Intelbras VIP 1230, via RTSP</div>
-              <div class="badge" style="margin-top: 0.45rem;">✓ Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.95rem;">
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">2. RASPBERRY PI</div>
-              <div style="font-weight: 700; margin-top: 0.2rem;">Operação YOLO11n (Ultralytics)</div>
-              <div class="badge" style="margin-top: 0.45rem;">✓ Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.95rem;">
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">3. LÓGICA DE RISCO</div>
-              <div style="font-weight: 700; margin-top: 0.2rem;">Postura + zona de risco + tempo</div>
-              <div class="badge" style="margin-top: 0.45rem;">✓ Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.95rem;">
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">4. RELÉ E VÁLVULA</div>
-              <div style="font-weight: 700; margin-top: 0.2rem;">GPIO aciona a válvula pneumática</div>
-              <div class="badge" style="margin-top: 0.45rem;">✓ Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.95rem;">
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">5. JATO DE AR</div>
-              <div style="font-weight: 700; margin-top: 0.2rem;">Testado na maquete • Canos PVC</div>
-              <div class="badge" style="margin-top: 0.45rem;">✓ Em montagem</div>
-            </div>
-            <div class="card-inset" style="padding: 0.95rem;">
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">6. CONDIÇÃO ATUAL</div>
-              <div style="font-weight: 700; margin-top: 0.2rem;">Detector funcional em ambiente simulado</div>
-              <div class="badge" style="margin-top: 0.45rem;">Falta teste real</div>
-            </div>
-          </div>
-
-          <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.6rem;">
-            <a href="#teste-jato-de-ar" data-nav-view="dados-treino" data-scroll-target="teste-jato-de-ar" class="btn btn-primary">Testar Jato de Ar e Postura</a>
-            <a href="#dados-treino" data-nav-view="dados-treino" data-scroll-target="dados-treino" class="btn btn-secondary">Ver Métricas e Treino</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         3. DADOS E TREINO (#dados-treino)
-         ===================================================================== -->
-    <section id="dados-treino" class="section-block" data-section-id="dados-treino">
-      <div class="container">
-        <div class="section-kicker mono">3. Dados e Treino</div>
-        <h2 class="section-title">Dataset, Métricas Oficiais do YOLO11n, Teste do Jato de Ar e Treino de Postura</h2>
-        <p class="section-lead">
-          Treinamento com modelo <strong>YOLO11n pré-treinado</strong> (biblioteca <strong>Ultralytics</strong>, <strong>60 épocas</strong>, imagens de <strong>480 px</strong>) em dataset de <strong>1.442 imagens</strong> (classes <em>pig</em> e <em>piglet</em>: <strong>1.008 treino</strong>, <strong>217 validação</strong> e <strong>217 teste</strong>), com correção de vazamento entre splits, triagem e remoção por qualidade de imagem e distribuição e balanceamento das classes.
-        </p>
-
-        <!-- Métricas Oficiais dos Slides -->
-        <div class="card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
-          <h3 style="margin: 0 0 0.85rem 0; font-size: 1.08rem;">Resultados Oficiais Registrados nos Slides</h3>
-          <div class="grid-4" style="margin-bottom: 1rem;">
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="metric-value mono">0,941</div>
-              <div class="metric-label">Precisão geral</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="metric-value mono">0,897</div>
-              <div class="metric-label">Recall geral</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="metric-value mono">0,950</div>
-              <div class="metric-label">mAP50 geral</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="metric-value mono">0,693</div>
-              <div class="metric-label">mAP50-95 geral</div>
-            </div>
-          </div>
-
-          <div style="overflow-x: auto;">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Classe</th>
-                  <th>Detectados</th>
-                  <th>Perdido</th>
-                  <th>Recall</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Porca</strong> (<em>pig</em>)</td>
-                  <td class="mono">223 de 231</td>
-                  <td class="mono">8</td>
-                  <td class="mono"><strong>96,5%</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Leitão</strong> (<em>piglet</em>)</td>
-                  <td class="mono">1.249 de 1.367</td>
-                  <td class="mono">116</td>
-                  <td class="mono"><strong>91,4%</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Teste do Jato de Ar + Animação da Porca Levantando e Deitando -->
-        <div id="teste-jato-de-ar" class="card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
-            <div>
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">TESTE INTERATIVO DO JATO DE AR E POSTURA</div>
-              <h3 style="margin: 0.15rem 0 0 0; font-size: 1.15rem;">Porca Levantando / Deitando e Acionamento do Jato de Ar</h3>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
-              <span id="postureStatusPill" class="badge mono">POSTURA: EM PÉ</span>
-              <span id="jetStatusPill" class="badge mono">JATO DE AR: EM ESPERA</span>
-            </div>
-          </div>
-
-          <p style="margin: 0 0 1rem 0; font-size: 0.9rem; color: var(--text-secondary);">
-            A porca levanta — por exemplo, para comer — e, quando volta a deitar, o sistema dispara o jato de ar para afastar o leitãozinho para a zona segura antes de ela concluir a descida. Teste a transição manual ou o ciclo automático abaixo.
-          </p>
-
-          <div class="stage-box" style="margin-bottom: 1rem;">
-            <!-- SVG com Porca (terracota/creme), Leitãozinho (creme/rosado) e Jato de Ar -->
-            <svg id="sowSceneSvg" class="sow-svg" viewBox="0 0 760 280" role="img" aria-label="Ilustração de uma porca levantando ou deitando com jato de ar e leitãozinho">
-              <defs>
-                <linearGradient id="sowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f4c5b5" />
-                  <stop offset="65%" stop-color="#e29880" />
-                  <stop offset="100%" stop-color="#c6765e" />
-                </linearGradient>
-                <linearGradient id="pigletGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fde3da" />
-                  <stop offset="100%" stop-color="#e89b84" />
-                </linearGradient>
-                <linearGradient id="airGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
-                  <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.06" />
-                </linearGradient>
-              </defs>
-
-              <!-- Fundo neutro escuro de bancada -->
-              <rect x="6" y="6" width="748" height="268" rx="14" fill="#181514" stroke="#574742" stroke-width="1.5" />
-
-              <!-- Linha de piso da baia -->
-              <line x1="28" y1="224" x2="732" y2="224" stroke="#6d5851" stroke-width="2" stroke-dasharray="8 6" />
-
-              <!-- Zona Segura à Direita -->
-              <rect x="565" y="138" width="152" height="76" rx="12" fill="#172530" fill-opacity="0.75" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5 4" />
-              <text x="641" y="168" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONA SEGURA</text>
-              <text x="641" y="188" text-anchor="middle" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="11">Afastamento pelo jato</text>
-
-              <!-- Bocal do Jato de Ar à Esquerda -->
-              <g id="airNozzleGroup">
-                <rect x="26" y="156" width="42" height="26" rx="5" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5" />
-                <polygon points="68,159 88,164 88,174 68,179" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" />
-                <text x="57" y="200" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10">JATO DE AR</text>
-              </g>
-
-              <!-- Pluma do Jato de Ar (visível ao acionar) -->
-              <g id="airJetPlume" opacity="0">
-                <polygon points="92,169 325,132 325,206" fill="url(#airGrad)" />
-                <line x1="98" y1="158" x2="295" y2="148" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 6" />
-                <line x1="98" y1="169" x2="318" y2="169" stroke="#f0f9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 6" />
-                <line x1="98" y1="180" x2="295" y2="190" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 6" />
-              </g>
-
-              <!-- PORCA (Em pé por padrão; anima ao levantar e deitar) -->
-              <g id="sowRootGroup">
-                <!-- Pernas quando em pé -->
-                <g id="sowLegsStanding" opacity="1">
-                  <rect x="182" y="176" width="16" height="48" rx="6" fill="#c6765e" stroke="#6e3525" stroke-width="1.6" />
-                  <rect x="212" y="176" width="16" height="48" rx="6" fill="#d98a72" stroke="#6e3525" stroke-width="1.6" />
-                  <rect x="292" y="176" width="16" height="48" rx="6" fill="#c6765e" stroke="#6e3525" stroke-width="1.6" />
-                  <rect x="322" y="176" width="16" height="48" rx="6" fill="#d98a72" stroke="#6e3525" stroke-width="1.6" />
-                </g>
-
-                <!-- Apoio baixo quando deitada -->
-                <g id="sowLegsLying" opacity="0">
-                  <ellipse cx="204" cy="216" rx="24" ry="8" fill="#c6765e" stroke="#6e3525" stroke-width="1.5" />
-                  <ellipse cx="312" cy="216" rx="24" ry="8" fill="#c6765e" stroke="#6e3525" stroke-width="1.5" />
-                </g>
-
-                <!-- Tronco, cabeça e focinho da porca -->
-                <g id="sowBodyGroup">
-                  <!-- Rabinho -->
-                  <path d="M 156 134 C 140 124, 142 110, 153 114 C 158 116, 155 125, 149 123" fill="none" stroke="#e29880" stroke-width="3" stroke-linecap="round" />
-                  <!-- Corpo -->
-                  <ellipse cx="256" cy="144" rx="102" ry="44" fill="url(#sowGrad)" stroke="#6e3525" stroke-width="2" />
-                  <!-- Cabeça -->
-                  <ellipse cx="356" cy="142" rx="34" ry="26" fill="url(#sowGrad)" stroke="#6e3525" stroke-width="2" />
-                  <!-- Orelha -->
-                  <path d="M 342 118 C 334 94, 358 95, 362 120 Z" fill="#cf7f67" stroke="#6e3525" stroke-width="1.6" />
-                  <!-- Focinho -->
-                  <ellipse cx="388" cy="148" rx="13" ry="10.5" fill="#f8d2c6" stroke="#6e3525" stroke-width="1.5" />
-                  <circle cx="385" cy="146" r="2.2" fill="#54271b" />
-                  <circle cx="392" cy="146" r="2.2" fill="#54271b" />
-                  <!-- Olho -->
-                  <circle cx="362" cy="133" r="3.4" fill="#24120d" />
-                  <text x="256" y="149" text-anchor="middle" fill="#471a0f" font-family="Inter, sans-serif" font-size="14" font-weight="800">Porca</text>
-                </g>
-              </g>
-
-              <!-- LEITÃOZINHO (Tons quentes creme/rosado, nunca verde) -->
-              <g id="pigletGroup">
-                <rect x="444" y="200" width="7" height="22" rx="3" fill="#cf7f67" stroke="#6e3525" stroke-width="1.3" />
-                <rect x="458" y="200" width="7" height="22" rx="3" fill="#e29880" stroke="#6e3525" stroke-width="1.3" />
-                <rect x="484" y="200" width="7" height="22" rx="3" fill="#cf7f67" stroke="#6e3525" stroke-width="1.3" />
-                <rect x="498" y="200" width="7" height="22" rx="3" fill="#e29880" stroke="#6e3525" stroke-width="1.3" />
-                <path d="M 430 180 C 420 174, 422 165, 430 168" fill="none" stroke="#e89b84" stroke-width="2.5" stroke-linecap="round" />
-                <ellipse cx="474" cy="184" rx="38" ry="20" fill="url(#pigletGrad)" stroke="#6e3525" stroke-width="1.8" />
-                <circle cx="512" cy="180" r="15" fill="url(#pigletGrad)" stroke="#6e3525" stroke-width="1.8" />
-                <polygon points="503,167 499,154 511,164" fill="#e89b84" stroke="#6e3525" stroke-width="1.4" />
-                <polygon points="516,166 521,153 525,167" fill="#e89b84" stroke="#6e3525" stroke-width="1.4" />
-                <ellipse cx="525" cy="183" rx="7" ry="5.5" fill="#fae0d7" stroke="#6e3525" stroke-width="1.3" />
-                <circle cx="523.5" cy="182.5" r="1.3" fill="#54271b" />
-                <circle cx="527.5" cy="182.5" r="1.3" fill="#54271b" />
-                <circle cx="513" cy="176" r="2.2" fill="#24120d" />
-                <text x="474" y="188" text-anchor="middle" fill="#471a0f" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">Leitãozinho</text>
-              </g>
-
-              <!-- Legenda superior dentro do quadro -->
-              <text id="sceneCaptionText" x="28" y="34" fill="#f5d5ca" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">
-                PORCA EM PÉ (LEVANTADA PARA COMER) • AGUARDA VOLTAR A DEITAR
-              </text>
-            </svg>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-              <button type="button" id="btnStandUp" class="btn btn-secondary">1. Porca em Pé (Comer)</button>
-              <button type="button" id="btnLieDown" class="btn btn-primary">2. Voltar a Deitar (Dispara Jato)</button>
-              <button type="button" id="btnTriggerJet" class="btn btn-secondary">Disparo Manual do Jato</button>
-              <button type="button" id="btnAutoDemo" class="btn btn-secondary" aria-pressed="false">Ciclo Automático</button>
-              <button type="button" id="btnResetScene" class="btn btn-secondary">Reiniciar</button>
-            </div>
-            <div class="mono" style="font-size: 0.8rem; color: var(--text-secondary);">
-              Disparos na sessão: <strong id="jetCounterValue">0</strong>
-            </div>
-          </div>
-
-          <div id="jetFeedbackBox" class="card-inset" style="padding: 0.8rem 1rem; margin-top: 0.85rem; font-size: 0.88rem; color: var(--text-secondary);">
-            <strong>1. Porca em pé (levantada para comer):</strong> quando você clicar em <strong>2. Voltar a Deitar (Dispara Jato)</strong>, o sistema detecta o retorno ao deitar e aciona o jato de ar para afastar o leitãozinho para a <strong>Zona Segura</strong>.
-          </div>
-        </div>
-
-        <!-- Treino de Postura Interativo Local (Separado das Métricas Oficiais dos Slides) -->
-        <div id="treino-local-postura" class="card" style="padding: 1.25rem;">
-          <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">LABORATÓRIO INTERATIVO DE TREINO E TESTE</div>
-          <h3 style="margin: 0.15rem 0 0.45rem 0; font-size: 1.15rem;">Treinar e Testar: Porca em Pé, Porca Deitada e Leitão</h3>
-          <p style="margin: 0 0 1rem 0; font-size: 0.9rem; color: var(--text-secondary);">
-            Registre exemplos locais de <strong>Porca em pé</strong> e <strong>Porca deitada</strong> e execute testes na sessão atual. Esses contadores pertencem exclusivamente ao teste local no navegador e não alteram os números oficiais dos slides (1.442 imagens; recall de 96,5% para porca e 91,4% para leitão).
-          </p>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-            <button type="button" id="btnTrainStanding" class="btn btn-secondary">+ Treinar Porca em Pé</button>
-            <button type="button" id="btnTrainLying" class="btn btn-secondary">+ Treinar Porca Deitada</button>
-            <button type="button" id="btnTestPosture" class="btn btn-primary">Testar Postura Atual</button>
-            <button type="button" id="btnResetTraining" class="btn btn-secondary">Zerar Sessão Local</button>
-          </div>
-
-          <div class="grid-4" style="margin-bottom: 0.9rem;">
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionStandingCount" class="metric-value mono">0</div>
-              <div class="metric-label">Amostras: Porca em pé</div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionLyingCount" class="metric-value mono">0</div>
-              <div class="metric-label">Amostras: Porca deitada</div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionTestsCount" class="metric-value mono">0</div>
-              <div class="metric-label">Testes executados</div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionConfidenceVal" class="metric-value mono">—</div>
-              <div class="metric-label">Confiança da sessão local</div>
-            </div>
-          </div>
-
-          <div id="trainingLogBox" class="card-inset" style="padding: 0.8rem 1rem; font-size: 0.88rem; color: var(--text-secondary);">
-            Nenhuma amostra registrada nesta sessão ainda. Adicione exemplos de <strong>Porca em pé</strong> ou <strong>Porca deitada</strong> e clique em <strong>Testar Postura Atual</strong>.
-          </div>
-
-          <div style="margin-top: 1.1rem;">
-            <a href="#equipe-referencias" data-nav-view="equipe-referencias" data-scroll-target="equipe-referencias" class="btn btn-secondary">Ir para 4. Equipe e Referências</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         4. EQUIPE, APOIO E REFERÊNCIAS (#equipe-referencias)
-         ===================================================================== -->
-    <section id="equipe-referencias" class="section-block" data-section-id="equipe-referencias">
-      <div class="container">
-        <div class="section-kicker mono">4. Equipe, Apoio e Referências</div>
-        <h2 class="section-title">Participantes, Coordenação, Agradecimentos e Referências</h2>
-        <p class="section-lead">
-          Projeto desenvolvido no <strong>IFPR — Campus Assis Chateaubriand</strong> no âmbito do <strong>IF TECH</strong> (XIV Feira de Inovação Tecnológica do IFPR - Campus Assis Chateaubriand), <strong>IFAGROTECH</strong> (V Workshop de Tecnologias Agroindustriais do IFPR - Campus Assis Chateaubriand) e <strong>SEPIN</strong>.
-        </p>
-
-        <div class="grid-2" style="margin-bottom: 1.25rem;">
-          <div id="equipe-projeto" class="card" style="padding: 1.25rem;">
-            <h3 style="margin: 0 0 0.75rem 0; font-size: 1.08rem;">Equipe do Projeto</h3>
-            <div class="card-inset" style="padding: 0.85rem; margin-bottom: 0.65rem;">
-              <div style="font-weight: 700;">Murilo Dalla Barba Temporini</div>
-              <div class="badge" style="margin-top: 0.25rem;">Participante do Projeto</div>
-              <div class="mono" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.35rem;">
-                <a href="mailto:20261ac0080032@estudantes.ifpr.edu.br" style="color: inherit; text-decoration: underline;">20261ac0080032@estudantes.ifpr.edu.br</a>
-              </div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem; margin-bottom: 0.65rem;">
-              <div style="font-weight: 700;">Pedro Miguel Kliemann</div>
-              <div class="badge" style="margin-top: 0.25rem;">Participante do Projeto</div>
-              <div class="mono" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.35rem;">
-                <a href="mailto:20261ac0080061@estudantes.ifpr.edu.br" style="color: inherit; text-decoration: underline;">20261ac0080061@estudantes.ifpr.edu.br</a>
-              </div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div style="font-weight: 700;">Mestre Sergio Ricardo Ferrazoli</div>
-              <div class="badge" style="margin-top: 0.25rem;">Coordenador</div>
-            </div>
-          </div>
-
-          <div id="agradecimentos-instagram" class="card" style="padding: 1.25rem;">
-            <h3 style="margin: 0 0 0.75rem 0; font-size: 1.08rem;">Agradecimentos e Instagram Oficial</h3>
-            <p style="margin: 0 0 0.75rem 0; font-size: 0.92rem; color: var(--text-secondary);">
-              Agradecemos ao <strong>IFPR — Campus Assis Chateaubriand</strong> e à <strong>AGIF (Agência de Inovação do IFPR)</strong> pelo apoio ao projeto, bem como aos eventos <strong>IF TECH</strong> (XIV Feira de Inovação Tecnológica do IFPR - Campus Assis Chateaubriand), <strong>IFAGROTECH</strong> (V Workshop de Tecnologias Agroindustriais do IFPR - Campus Assis Chateaubriand) e <strong>SEPIN</strong>.
-            </p>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div class="mono" style="font-size: 0.75rem; color: var(--accent-bright); font-weight: 700;">INSTAGRAM DO PROJETO</div>
-              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin: 0.55rem 0 0.7rem 0;">
-                <a
-                  href="https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Abrir Instagram do Projeto Pig (@projeto_pig_ifpr) via QR Code"
-                  title="Abrir Instagram (@projeto_pig_ifpr)"
-                  style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.55rem; border-radius: 0.85rem; background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%); border: 1px solid var(--border-strong); text-decoration: none; flex-shrink: 0;"
-                >
-                  <svg width="76" height="76" viewBox="0 0 80 80" role="img" aria-label="Ícone de QR Code do Instagram em fundo verde">
-                    <rect x="0" y="0" width="80" height="80" rx="10" fill="#ecfdf5" />
-                    <!-- Marcadores de canto estilo QR Code -->
-                    <rect x="8" y="8" width="20" height="20" rx="3" fill="none" stroke="#065f46" stroke-width="3.2" />
-                    <rect x="14" y="14" width="8" height="8" rx="1.5" fill="#047857" />
-                    <rect x="52" y="8" width="20" height="20" rx="3" fill="none" stroke="#065f46" stroke-width="3.2" />
-                    <rect x="58" y="14" width="8" height="8" rx="1.5" fill="#047857" />
-                    <rect x="8" y="52" width="20" height="20" rx="3" fill="none" stroke="#065f46" stroke-width="3.2" />
-                    <rect x="14" y="58" width="8" height="8" rx="1.5" fill="#047857" />
-                    <!-- Pontos de dados do QR Code -->
-                    <rect x="33" y="10" width="4" height="4" rx="1" fill="#059669" />
-                    <rect x="41" y="10" width="4" height="4" rx="1" fill="#065f46" />
-                    <rect x="35" y="16" width="4" height="4" rx="1" fill="#047857" />
-                    <rect x="44" y="18" width="4" height="4" rx="1" fill="#059669" />
-                    <rect x="10" y="34" width="4" height="4" rx="1" fill="#065f46" />
-                    <rect x="18" y="34" width="4" height="4" rx="1" fill="#059669" />
-                    <rect x="24" y="40" width="4" height="4" rx="1" fill="#047857" />
-                    <rect x="54" y="34" width="4" height="4" rx="1" fill="#065f46" />
-                    <rect x="62" y="38" width="4" height="4" rx="1" fill="#059669" />
-                    <rect x="68" y="34" width="4" height="4" rx="1" fill="#047857" />
-                    <rect x="34" y="56" width="4" height="4" rx="1" fill="#059669" />
-                    <rect x="42" y="58" width="4" height="4" rx="1" fill="#065f46" />
-                    <rect x="54" y="56" width="4" height="4" rx="1" fill="#047857" />
-                    <rect x="62" y="62" width="4" height="4" rx="1" fill="#059669" />
-                    <rect x="68" y="66" width="4" height="4" rx="1" fill="#065f46" />
-                    <!-- Ícone central do Instagram -->
-                    <rect x="30" y="30" width="20" height="20" rx="5" fill="#059669" />
-                    <rect x="33.5" y="33.5" width="13" height="13" rx="3.5" fill="none" stroke="#ecfdf5" stroke-width="1.8" />
-                    <circle cx="40" cy="40" r="3.2" fill="none" stroke="#ecfdf5" stroke-width="1.8" />
-                    <circle cx="44" cy="36" r="1.1" fill="#ecfdf5" />
-                  </svg>
-                  <span class="mono" style="font-size: 0.62rem; font-weight: 700; color: #ecfdf5; margin-top: 0.28rem;">QR INSTAGRAM</span>
-                </a>
-                <div style="flex: 1; min-width: 190px;">
-                  <div class="mono" style="font-size: 0.78rem; font-weight: 700; color: var(--text-primary);">@projeto_pig_ifpr</div>
-                  <div class="mono" style="font-size: 0.76rem; word-break: break-all; margin-top: 0.2rem; color: var(--text-secondary);">
-                    https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==
-                  </div>
-                </div>
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                <a
-                  href="https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary"
-                >
-                  Abrir Instagram
-                </a>
-                <button
-                  type="button"
-                  id="copyInstagramBtn"
-                  class="btn btn-secondary"
-                >
-                  Copiar Link do Instagram
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Referências do Site (Fora do Cartão de Agradecimento) -->
-        <div id="referencias-do-site" class="card" style="padding: 1.25rem;">
-          <h3 style="margin: 0 0 0.65rem 0; font-size: 1.08rem;">Referências do Site</h3>
-          <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.88rem; color: var(--text-secondary);">
-            <li style="margin-bottom: 0.4rem;">
-              TEMPORINI, M. D. B.; KLIEMANN, P. M.; FERRAZOLI, S. R. <em>Otimização de Modelos de Visão Computacional e Sistemas de Borda para Mitigação de Perdas Neonatais na Suinocultura: Uma Abordagem Interinstitucional</em>. XIV Feira de Inovação Tecnológica do IFPR - Campus Assis Chateaubriand (IF TECH) e V Workshop de Tecnologias Agroindustriais (IFAGROTECH), 2026.
-            </li>
-            <li style="margin-bottom: 0.4rem;">
-              IBGE — Instituto Brasileiro de Geografia e Estatística. Dados de produção e rebanho suíno (Paraná — 21,2% dos abates nacionais em 2025; Toledo — cerca de 950 mil cabeças, IBGE 2024), citados no material do projeto.
-            </li>
-            <li style="margin-bottom: 0.4rem;">
-              MUNS, R.; NUNTAPAITOON, M.; TUMMARUK, P. Non-infectious causes of pre-weaning mortality in piglets. <em>Livestock Science</em>, v. 184, p. 46–57, 2016; e LIU et al., 2022, citados no material do projeto.
-            </li>
-            <li style="margin-bottom: 0.4rem;">
-              JOCHER, G.; QIU, J. <em>Ultralytics YOLO11</em>. Versão 11.0.0. Ultralytics, 2024, citado no material do projeto.
-            </li>
-            <li>
-              PROJETO PIG IFPR. Perfil oficial no Instagram: <a href="https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==" target="_blank" rel="noopener noreferrer" class="mono" style="color: inherit; text-decoration: underline;">https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==</a>.
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer style="padding: 1.5rem 0; background-color: var(--bg-elevated);">
-    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.82rem; color: var(--text-secondary);">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
-        <span>Projeto Pig • IFPR Campus Assis Chateaubriand • IF TECH / IFAGROTECH 2026</span>
-        <a href="#problematica" data-nav-view="problematica" data-scroll-target="problematica" style="color: var(--text-primary); text-decoration: underline;">Problemática</a>
-        <a href="#projeto" data-nav-view="projeto" data-scroll-target="projeto" style="color: var(--text-primary); text-decoration: underline;">O Projeto</a>
-        <a href="#dados-treino" data-nav-view="dados-treino" data-scroll-target="dados-treino" style="color: var(--text-primary); text-decoration: underline;">Dados e Treino</a>
-        <a href="#equipe-referencias" data-nav-view="equipe-referencias" data-scroll-target="equipe-referencias" style="color: var(--text-primary); text-decoration: underline;">Equipe e Referências</a>
-      </div>
-      <div class="mono">Murilo Dalla Barba Temporini • Pedro Miguel Kliemann • Coord. Mestre Sergio Ricardo Ferrazoli</div>
-    </div>
-  </footer>
-
-  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
-
-  <script>
-    /* =========================================================================
-       SCRIPT AUDITADO E COMPLETO DO PROJETO PIG
-       Gerencia tema escuro/claro, navegação por abas e âncoras, animação da
-       porca levantando/deitando, teste do jato de ar, treino local e cópia.
-       ========================================================================= */
-    (function () {
-      "use strict";
-
-      const INSTAGRAM_URL = "https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==";
-      const THEME_STORAGE_KEY = "projeto_pig_theme_v2";
-
-      const state = {
-        theme: "dark",
-        view: "all",
-        posture: "standing", // "standing" | "lying"
-        wasStanding: true, // Rastreia se a porca levantou/estava em pé antes de voltar a deitar
-        jetActive: false,
-        jetCount: 0,
-        autoTimer: null,
-        jetTimeout: null,
-        toastTimeout: null,
-        trainStanding: 0,
-        trainLying: 0,
-        sessionTests: 0
-      };
-
-      function $(id) {
-        return document.getElementById(id);
-      }
-
-      function showToast(message) {
-        const toast = $("toastBanner");
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add("visible");
-        if (state.toastTimeout) {
-          clearTimeout(state.toastTimeout);
-        }
-        state.toastTimeout = setTimeout(() => {
-          toast.classList.remove("visible");
-        }, 2800);
-      }
-
-      /* -----------------------------------------------------------------------
-         1. TEMA CLARO / ESCURO
-         ----------------------------------------------------------------------- */
-      function applyTheme(themeName) {
-        const resolved = themeName === "light" ? "light" : "dark";
-        state.theme = resolved;
-        document.documentElement.setAttribute("data-theme", resolved);
-        const label = $("themeToggleLabel");
-        if (label) {
-          label.textContent = resolved === "dark" ? "Modo Claro" : "Modo Escuro";
-        }
-        try {
-          localStorage.setItem(THEME_STORAGE_KEY, resolved);
-        } catch (_err) {
-          // Ignora bloqueio de armazenamento em contextos restritos
-        }
-      }
-
-      function initTheme() {
-        let saved = "dark";
-        try {
-          const fromStorage = localStorage.getItem(THEME_STORAGE_KEY);
-          if (fromStorage === "light" || fromStorage === "dark") {
-            saved = fromStorage;
-          }
-        } catch (_err) {
-          saved = "dark";
-        }
-        applyTheme(saved);
-
-        const btn = $("themeToggleBtn");
-        if (btn) {
-          btn.addEventListener("click", () => {
-            applyTheme(state.theme === "dark" ? "light" : "dark");
-            showToast(state.theme === "dark" ? "Modo escuro ativado." : "Modo claro ativado.");
-          });
-        }
-      }
-
-      /* -----------------------------------------------------------------------
-         2. NAVEGAÇÃO ENTRE SEÇÕES, ABAS E ÂNCORAS
-         ----------------------------------------------------------------------- */
-      function scrollToElementWithHeaderOffset(el) {
-        if (!el) return;
-        const header = document.querySelector(".site-header");
-        const headerHeight = header ? header.getBoundingClientRect().height : 0;
-        const topPos = el.id === "top"
-          ? 0
-          : Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight - 12);
-        window.scrollTo({ top: topPos, behavior: "smooth" });
-      }
-
-      function setView(viewKey, scrollTargetId) {
-        const allowed = ["all", "problematica", "projeto", "dados-treino", "equipe-referencias"];
-        const targetView = allowed.includes(viewKey) ? viewKey : "all";
-        state.view = targetView;
-
-        const tabs = document.querySelectorAll(".nav-tab[data-nav-view]");
-        tabs.forEach((tab) => {
-          const isSelected = tab.getAttribute("data-nav-view") === targetView;
-          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
-          if (isSelected) {
-            tab.setAttribute("aria-current", "page");
-          } else {
-            tab.removeAttribute("aria-current");
-          }
-        });
-
-        const sections = document.querySelectorAll(".section-block[data-section-id]");
-        sections.forEach((sec) => {
-          const id = sec.getAttribute("data-section-id");
-          const show = targetView === "all" || targetView === id;
-          sec.classList.toggle("is-hidden-view", !show);
-        });
-
-        if (scrollTargetId) {
-          const targetEl = $(scrollTargetId);
-          if (targetEl) {
-            requestAnimationFrame(() => scrollToElementWithHeaderOffset(targetEl));
-          }
-        } else if (targetView !== "all") {
-          const secEl = $(targetView);
-          if (secEl) {
-            requestAnimationFrame(() => scrollToElementWithHeaderOffset(secEl));
-          }
-        }
-      }
-
-      function initNavigation() {
-        const navTriggers = document.querySelectorAll("[data-nav-view]");
-        navTriggers.forEach((trigger) => {
-          trigger.addEventListener("click", (event) => {
-            const href = trigger.getAttribute("href") || "";
-            if (href.startsWith("#")) {
-              event.preventDefault();
-            }
-            const viewKey = trigger.getAttribute("data-nav-view") || "all";
-            const scrollTargetId = trigger.getAttribute("data-scroll-target") || (href.startsWith("#") ? href.slice(1) : "");
-            setView(viewKey, scrollTargetId);
-          });
-        });
-
-        const initialHash = (window.location.hash || "").replace(/^#/, "");
-        if (initialHash) {
-          const validSections = ["problematica", "projeto", "dados-treino", "equipe-referencias"];
-          const matchingView = validSections.includes(initialHash)
-            ? initialHash
-            : initialHash === "teste-jato-de-ar" || initialHash === "treino-local-postura"
-              ? "dados-treino"
-              : "all";
-          setView(matchingView, initialHash);
-        }
-      }
-
-      /* -----------------------------------------------------------------------
-         3. ANIMAÇÃO DA PORCA (LEVANTANDO / DEITANDO) E TESTE DO JATO DE AR
-         ----------------------------------------------------------------------- */
-      function stopAutoDemo() {
-        if (state.autoTimer) {
-          clearInterval(state.autoTimer);
-          state.autoTimer = null;
-        }
-        const autoBtn = $("btnAutoDemo");
-        if (autoBtn) {
-          autoBtn.setAttribute("aria-pressed", "false");
-          autoBtn.textContent = "Ciclo Automático";
-        }
-      }
-
-      function updateSceneVisuals() {
-        const bodyGroup = $("sowBodyGroup");
-        const legsStanding = $("sowLegsStanding");
-        const legsLying = $("sowLegsLying");
-        const pigletGroup = $("pigletGroup");
-        const plume = $("airJetPlume");
-        const posturePill = $("postureStatusPill");
-        const jetPill = $("jetStatusPill");
-        const caption = $("sceneCaptionText");
-        const counterEl = $("jetCounterValue");
-
-        const isLying = state.posture === "lying";
-
-        if (bodyGroup) {
-          bodyGroup.style.transform = isLying
-            ? "translateY(20px) rotate(3.2deg)"
-            : "translateY(0px) rotate(0deg)";
-        }
-
-        if (legsStanding) {
-          legsStanding.style.opacity = isLying ? "0.18" : "1";
-          legsStanding.style.transform = isLying ? "scaleY(0.45) translateY(10px)" : "scaleY(1) translateY(0px)";
-        }
-
-        if (legsLying) {
-          legsLying.style.opacity = isLying ? "1" : "0";
-          legsLying.style.transform = isLying ? "translateY(0px)" : "translateY(6px)";
-        }
-
-        if (pigletGroup) {
-          pigletGroup.style.transform = state.jetActive
-            ? "translateX(118px) translateY(-2px)"
-            : "translateX(0px) translateY(0px)";
-        }
-
-        if (plume) {
-          plume.setAttribute("opacity", state.jetActive ? "1" : "0");
-          plume.classList.toggle("jet-active", state.jetActive);
-        }
-
-        if (posturePill) {
-          posturePill.textContent = isLying ? "POSTURA: DEITADA" : "POSTURA: EM PÉ";
-        }
-
-        if (jetPill) {
-          jetPill.textContent = state.jetActive ? "JATO DE AR: ACIONADO" : "JATO DE AR: EM ESPERA";
-        }
-
-        if (counterEl) {
-          counterEl.textContent = String(state.jetCount);
-        }
-
-        if (caption) {
-          if (state.jetActive) {
-            caption.textContent = "VOLTANDO A DEITAR • JATO DE AR DISPARADO PARA A ZONA SEGURA";
-          } else if (isLying) {
-            caption.textContent = "PORCA DEITADA • LEITÃOZINHO AFASTADO NA ZONA SEGURA";
-          } else {
-            caption.textContent = "PORCA EM PÉ (LEVANTADA PARA COMER) • PRONTA PARA VOLTAR A DEITAR";
-          }
-        }
-      }
-
-      function setSowPosture(newPosture, notifyUser) {
-        const previousPosture = state.posture;
-        const goingToLieDown = newPosture === "lying";
-
-        if (!goingToLieDown) {
-          state.posture = "standing";
-          state.wasStanding = true;
-          state.jetActive = false;
-          if (state.jetTimeout) {
-            clearTimeout(state.jetTimeout);
-            state.jetTimeout = null;
-          }
-          updateSceneVisuals();
-
-          const feedback = $("jetFeedbackBox");
-          if (feedback) {
-            feedback.innerHTML =
-              "<strong>Porca em pé (levantada para comer):</strong> sem risco imediato no momento. Ao clicar em <strong>2. Voltar a Deitar (Dispara Jato)</strong>, o sistema dispara o jato de ar.";
-          }
-          if (notifyUser) {
-            showToast("Porca em pé (levantada para comer).");
-          }
-          return;
-        }
-
-        const cameFromStanding = previousPosture === "standing" || state.wasStanding;
-        state.posture = "lying";
-        state.wasStanding = false;
-        state.jetCount += 1;
-        state.jetActive = true;
-        updateSceneVisuals();
-
-        const feedback = $("jetFeedbackBox");
-        if (feedback) {
-          feedback.innerHTML = cameFromStanding
-            ? `<strong>Porca voltando a deitar após levantar:</strong> jato de ar disparado automaticamente (<strong>#${state.jetCount}</strong>) para afastar o leitãozinho para a <strong>Zona Segura</strong>.`
-            : `<strong>Porca deitando:</strong> jato de ar disparado (<strong>#${state.jetCount}</strong>) para afastar o leitãozinho para a <strong>Zona Segura</strong>.`;
-        }
-        if (notifyUser) {
-          showToast(`Voltou a deitar: jato de ar disparado (#${state.jetCount}).`);
-        }
-
-        if (state.jetTimeout) {
-          clearTimeout(state.jetTimeout);
-        }
-        state.jetTimeout = setTimeout(() => {
-          state.jetActive = false;
-          updateSceneVisuals();
-        }, 1700);
-      }
-
-      function triggerAirJet(fromAuto) {
-        state.jetCount += 1;
-        state.jetActive = true;
-        if (state.posture !== "lying") {
-          state.posture = "lying";
-          state.wasStanding = false;
-        }
-        updateSceneVisuals();
-
-        const feedback = $("jetFeedbackBox");
-        if (feedback) {
-          feedback.innerHTML = `<strong>Jato de ar acionado (disparo #${state.jetCount}):</strong> válvula pneumática ativada para afastar o leitãozinho até a <strong>Zona Segura</strong>.`;
-        }
-        if (!fromAuto) {
-          showToast(`Jato de ar acionado (#${state.jetCount}).`);
-        }
-
-        if (state.jetTimeout) {
-          clearTimeout(state.jetTimeout);
-        }
-        state.jetTimeout = setTimeout(() => {
-          state.jetActive = false;
-          updateSceneVisuals();
-        }, 1700);
-      }
-
-      function resetAirJetScene() {
-        stopAutoDemo();
-        if (state.jetTimeout) {
-          clearTimeout(state.jetTimeout);
-          state.jetTimeout = null;
-        }
-        state.jetActive = false;
-        state.posture = "standing";
-        state.wasStanding = true;
-        updateSceneVisuals();
-
-        const feedback = $("jetFeedbackBox");
-        if (feedback) {
-          feedback.innerHTML =
-            "Cena reiniciada: porca em pé (levantada para comer). Clique em <strong>2. Voltar a Deitar (Dispara Jato)</strong> para ver o disparo do jato de ar.";
-        }
-        showToast("Cena reiniciada com a porca em pé.");
-      }
-
-      function toggleAutoDemo() {
-        const autoBtn = $("btnAutoDemo");
-        if (state.autoTimer) {
-          stopAutoDemo();
-          showToast("Ciclo automático pausado.");
-          return;
-        }
-
-        if (autoBtn) {
-          autoBtn.setAttribute("aria-pressed", "true");
-          autoBtn.textContent = "Parar Ciclo";
-        }
-        showToast("Ciclo iniciado: levanta para comer e dispara jato ao voltar a deitar.");
-
-        let step = 0;
-        const runStep = () => {
-          const isLieStep = step % 2 === 1;
-          if (!isLieStep) {
-            setSowPosture("standing", false);
-          } else {
-            setSowPosture("lying", false);
-          }
-          step += 1;
-        };
-
-        runStep();
-        state.autoTimer = setInterval(runStep, 2000);
-      }
-
-      function initAirJetLab() {
-        const standBtn = $("btnStandUp");
-        const lieBtn = $("btnLieDown");
-        const jetBtn = $("btnTriggerJet");
-        const autoBtn = $("btnAutoDemo");
-        const resetBtn = $("btnResetScene");
-
-        if (standBtn) {
-          standBtn.addEventListener("click", () => {
-            stopAutoDemo();
-            setSowPosture("standing", true);
-          });
-        }
-        if (lieBtn) {
-          lieBtn.addEventListener("click", () => {
-            stopAutoDemo();
-            setSowPosture("lying", true);
-          });
-        }
-        if (jetBtn) {
-          jetBtn.addEventListener("click", () => {
-            stopAutoDemo();
-            triggerAirJet(false);
-          });
-        }
-        if (autoBtn) {
-          autoBtn.addEventListener("click", toggleAutoDemo);
-        }
-        if (resetBtn) {
-          resetBtn.addEventListener("click", resetAirJetScene);
-        }
-
-        updateSceneVisuals();
-      }
-
-      /* -----------------------------------------------------------------------
-         4. LABORATÓRIO INTERATIVO DE TREINO E TESTE DE POSTURA (LOCAL)
-         ----------------------------------------------------------------------- */
-      function renderTrainingLab(lastMessage) {
-        const standingEl = $("sessionStandingCount");
-        const lyingEl = $("sessionLyingCount");
-        const testsEl = $("sessionTestsCount");
-        const confEl = $("sessionConfidenceVal");
-        const logBox = $("trainingLogBox");
-
-        if (standingEl) standingEl.textContent = String(state.trainStanding);
-        if (lyingEl) lyingEl.textContent = String(state.trainLying);
-        if (testsEl) testsEl.textContent = String(state.sessionTests);
-
-        const totalSamples = state.trainStanding + state.trainLying;
-        if (confEl) {
-          if (totalSamples === 0) {
-            confEl.textContent = "—";
-          } else {
-            const activeClassCount = state.posture === "lying" ? state.trainLying : state.trainStanding;
-            const ratio = Math.min(99, Math.round(55 + (activeClassCount / totalSamples) * 40));
-            confEl.textContent = `${ratio}%`;
-          }
-        }
-
-        if (logBox && lastMessage) {
-          logBox.innerHTML = lastMessage;
-        }
-      }
-
-      function initTrainingLab() {
-        const btnStand = $("btnTrainStanding");
-        const btnLie = $("btnTrainLying");
-        const btnTest = $("btnTestPosture");
-        const btnReset = $("btnResetTraining");
-
-        if (btnStand) {
-          btnStand.addEventListener("click", () => {
-            state.trainStanding += 1;
-            setSowPosture("standing", false);
-            renderTrainingLab(
-              `Amostra de <strong>Porca em pé</strong> adicionada na sessão local (total em pé: <strong>${state.trainStanding}</strong>, deitada: <strong>${state.trainLying}</strong>).`
-            );
-            showToast("Amostra de porca em pé registrada.");
-          });
-        }
-
-        if (btnLie) {
-          btnLie.addEventListener("click", () => {
-            state.trainLying += 1;
-            setSowPosture("lying", false);
-            renderTrainingLab(
-              `Amostra de <strong>Porca deitada</strong> adicionada na sessão local (total em pé: <strong>${state.trainStanding}</strong>, deitada: <strong>${state.trainLying}</strong>).`
-            );
-            showToast("Amostra de porca deitada registrada.");
-          });
-        }
-
-        if (btnTest) {
-          btnTest.addEventListener("click", () => {
-            state.sessionTests += 1;
-            const postureLabel = state.posture === "lying" ? "Porca deitada" : "Porca em pé";
-            const totalSamples = state.trainStanding + state.trainLying;
-            const note =
-              totalSamples === 0
-                ? "Sem amostras locais prévias; usando estado atual da simulação."
-                : `Baseado em ${totalSamples} amostra(s) locais da sessão (${state.trainStanding} em pé / ${state.trainLying} deitada).`;
-
-            renderTrainingLab(
-              `<strong>Teste #${state.sessionTests} executado:</strong> postura avaliada como <strong>${postureLabel}</strong>. ${note}`
-            );
-            showToast(`Teste #${state.sessionTests}: ${postureLabel}.`);
-          });
-        }
-
-        if (btnReset) {
-          btnReset.addEventListener("click", () => {
-            state.trainStanding = 0;
-            state.trainLying = 0;
-            state.sessionTests = 0;
-            renderTrainingLab(
-              "Sessão local zerada. Os números oficiais dos slides permanecem inalterados."
-            );
-            showToast("Sessão local de treino zerada.");
-          });
-        }
-
-        renderTrainingLab();
-      }
-
-      /* -----------------------------------------------------------------------
-         5. COPIAR LINK DO INSTAGRAM
-         ----------------------------------------------------------------------- */
-      function copyTextFallback(text) {
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.left = "-9999px";
-        document.body.appendChild(area);
-        area.select();
-        let ok = false;
-        try {
-          ok = document.execCommand("copy");
-        } catch (_err) {
-          ok = false;
-        }
-        document.body.removeChild(area);
-        return ok;
-      }
-
-      function initCopyButton() {
-        const copyBtn = $("copyInstagramBtn");
-        if (!copyBtn) return;
-
-        copyBtn.addEventListener("click", async () => {
-          let copied = false;
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            try {
-              await navigator.clipboard.writeText(INSTAGRAM_URL);
-              copied = true;
-            } catch (_err) {
-              copied = copyTextFallback(INSTAGRAM_URL);
-            }
-          } else {
-            copied = copyTextFallback(INSTAGRAM_URL);
-          }
-
-          if (copied) {
-            showToast("Link do Instagram copiado.");
-          } else {
-            showToast("Não foi possível copiar automaticamente.");
-          }
-        });
-      }
-
-      /* -----------------------------------------------------------------------
-         INICIALIZAÇÃO SEGURA
-         ----------------------------------------------------------------------- */
-      document.addEventListener("DOMContentLoaded", () => {
-        try {
-          initTheme();
-          initNavigation();
-          initAirJetLab();
-          initTrainingLab();
-          initCopyButton();
-        } catch (err) {
-          console.error("Erro na inicialização do Projeto Pig:", err);
-          showToast("Ocorreu um erro ao carregar uma função da página.");
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+          Desenvolvimento de um sistema de visão computacional para detecção de matrizes e leitões em baias de maternidade, rodando em hardware de baixo custo (Raspberry Pi) com acionamento de jatos de ar pela válvula quando houver risco de 
