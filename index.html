@@ -6,147 +6,633 @@
   <title>Projeto Pig — IFPR Campus Assis Chateaubriand (IF TECH / IFAGROTECH 2026)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root, html[data-theme="dark"] {
-      --bg-page: #070e0b;
-      --bg-elevated: #0c1712;
-      --bg-surface: #112119;
-      --bg-surface-hover: #172c22;
-      --bg-inset: #0a140f;
-      --border-subtle: rgba(16, 185, 129, 0.22);
-      --border-strong: rgba(52, 211, 153, 0.48);
-      --text-primary: #ecfdf5;
-      --text-secondary: #a7f3d0;
-      --text-muted: #6ee7b7;
+      --bg-page: #0a0e0c;
+      --bg-ambient-1: rgba(16, 185, 129, 0.09);
+      --bg-ambient-2: rgba(56, 189, 248, 0.05);
+      --bg-header: rgba(10, 14, 12, 0.78);
+      --bg-surface: rgba(20, 27, 23, 0.72);
+      --bg-surface-solid: #141b17;
+      --bg-surface-hover: #1b241f;
+      --bg-inset: rgba(12, 16, 14, 0.65);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(52, 211, 153, 0.35);
+      --text-primary: #f3f7f4;
+      --text-secondary: #b6c4bc;
+      --text-muted: #7f9287;
       --accent: #10b981;
       --accent-bright: #34d399;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --accent-contrast: #032016;
-      --danger-soft: rgba(244, 63, 94, 0.18);
-      --danger-border: rgba(251, 113, 133, 0.55);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-contrast: #042117;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --danger-border: rgba(251, 113, 133, 0.45);
       --danger-text: #fecdd3;
-      --safe-soft: rgba(16, 185, 129, 0.2);
-      --safe-border: rgba(52, 211, 153, 0.6);
-      --safe-text: #a7f3d0;
-      --shadow-card: 0 12px 28px -12px rgba(0, 0, 0, 0.72);
+      --safe-soft: rgba(16, 185, 129, 0.14);
+      --safe-border: rgba(52, 211, 153, 0.35);
+      --safe-text: #6ee7b7;
+      --shadow-soft: 0 20px 45px -20px rgba(0, 0, 0, 0.65);
     }
 
     html[data-theme="light"] {
-      --bg-page: #f0fdf4;
-      --bg-elevated: #dcfce7;
-      --bg-surface: #ffffff;
-      --bg-surface-hover: #ecfdf5;
-      --bg-inset: #f4fbf7;
-      --border-subtle: #a7f3d0;
-      --border-strong: #34d399;
-      --text-primary: #064e3b;
-      --text-secondary: #065f46;
-      --text-muted: #047857;
+      --bg-page: #f6f8f7;
+      --bg-ambient-1: rgba(5, 150, 105, 0.07);
+      --bg-ambient-2: rgba(14, 165, 233, 0.04);
+      --bg-header: rgba(246, 248, 247, 0.82);
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-solid: #ffffff;
+      --bg-surface-hover: #f0f5f2;
+      --bg-inset: #eef3f0;
+      --border-subtle: rgba(15, 23, 20, 0.08);
+      --border-strong: rgba(5, 150, 105, 0.35);
+      --text-primary: #111c17;
+      --text-secondary: #43554c;
+      --text-muted: #677b71;
       --accent: #059669;
-      --accent-bright: #10b981;
-      --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-bright: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
       --accent-contrast: #ffffff;
       --danger-soft: rgba(225, 29, 72, 0.1);
-      --danger-border: rgba(225, 29, 72, 0.4);
-      --danger-text: #9f1239;
-      --safe-soft: rgba(5, 150, 105, 0.14);
-      --safe-border: rgba(5, 150, 105, 0.45);
-      --safe-text: #065f46;
-      --shadow-card: 0 10px 24px -12px rgba(6, 78, 59, 0.16);
+      --danger-border: rgba(225, 29, 72, 0.35);
+      --danger-text: #be123c;
+      --safe-soft: rgba(5, 150, 105, 0.1);
+      --safe-border: rgba(5, 150, 105, 0.3);
+      --safe-text: #047857;
+      --shadow-soft: 0 18px 40px -20px rgba(17, 28, 23, 0.12);
     }
 
-    *, ::before, ::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-page); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; transition: background-color 0.2s, color 0.2s; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
-    @media (min-width: 640px) { .container { padding-left: 1.5rem; padding-right: 1.5rem; } }
-    .site-header { position: sticky; top: 0; z-index: 40; background-color: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); backdrop-filter: blur(12px); }
-    .header-inner { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
-    .header-top-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; width: 100%; }
-    .brand-group { display: flex; align-items: center; gap: 0.65rem; min-width: 0; flex: 1; text-decoration: none; color: inherit; }
-    .brand-mark { width: 2.15rem; height: 2.15rem; border-radius: 0.55rem; background: linear-gradient(135deg, var(--accent-bright), var(--accent)); color: var(--accent-contrast); display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); }
-    .brand-title { font-weight: 800; font-size: 0.95rem; line-height: 1.2; letter-spacing: -0.01em; }
-    .brand-subtitle { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .nav-tabs { display: flex; align-items: center; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; margin-left: -1rem; margin-right: -1rem; padding-left: 1rem; padding-right: 1rem; }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .nav-tab { padding: 0.45rem 0.75rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); border: 1px solid transparent; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
-    .nav-tab:hover { background-color: var(--accent-soft); color: var(--text-primary); }
-    .nav-tab[aria-current="page"] { background-color: var(--accent-soft); color: var(--text-primary); border-color: var(--border-strong); }
-
-    @media (min-width: 900px) {
-      .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
-      .header-top-row { width: auto; flex: initial; }
-      .nav-tabs { margin: 0; padding: 0; }
+    *, ::before, ::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .card { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1.15rem; box-shadow: var(--shadow-card); }
-    @media (min-width: 640px) { .card { padding: 1.45rem; } }
-    .card-inset { background-color: var(--bg-inset); border: 1px solid var(--border-subtle); border-radius: 0.75rem; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
 
-    .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 600; background-color: var(--accent-soft); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
-    .badge.is-danger { background-color: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-text); }
-    .badge.is-safe { background-color: var(--safe-soft); border-color: var(--safe-border); color: var(--safe-text); }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 0%, var(--bg-ambient-1) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, var(--bg-ambient-2) 0%, transparent 42%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.65rem 1rem; min-height: 44px; border-radius: 0.65rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none; text-align: center; transition: transform 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s; }
-    .btn:active { transform: scale(0.985); }
-    .btn-sm { padding: 0.4rem 0.75rem; min-height: 36px; font-size: 0.78rem; }
-    .btn-primary { background-color: var(--accent); color: var(--accent-contrast); border-color: var(--accent-bright); }
-    .btn-primary:hover { background-color: var(--accent-bright); }
-    .btn-secondary { background-color: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-strong); }
-    .btn-secondary:hover { background-color: var(--bg-surface-hover); }
-    .btn-secondary[aria-pressed="true"] { background-color: var(--accent); color: var(--accent-contrast); border-color: var(--accent-bright); }
+    h1, h2, h3, .display-font {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.025em;
+    }
 
-    .btn-group-responsive { display: grid; grid-template-columns: 1fr; gap: 0.55rem; width: 100%; }
-    @media (min-width: 540px) { .btn-group-responsive { display: flex; flex-wrap: wrap; width: auto; } }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
 
-    .section-block { padding-top: 2rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border-subtle); scroll-margin-top: 96px; }
-    @media (min-width: 768px) { .section-block { padding-top: 3rem; padding-bottom: 3rem; scroll-margin-top: 74px; } }
-    .section-block.is-hidden-view { display: none; }
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
 
-    .kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 0.4rem; }
-    .section-title { margin: 0 0 0.75rem; font-size: clamp(1.38rem, 4.5vw, 2.15rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
-    .section-lead { margin: 0 0 1.4rem; font-size: 0.96rem; color: var(--text-secondary); max-width: 72ch; }
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } .grid-4 { gap: 1rem; } }
-    @media (min-width: 860px) { .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 1rem; } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    /* Header flutuante e limpo */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
 
-    .metric-value { font-size: clamp(1.15rem, 3.8vw, 1.75rem); font-weight: 800; color: var(--accent-bright); line-height: 1.15; word-break: break-word; }
-    .metric-label { font-size: 0.78rem; font-weight: 700; color: var(--text-primary); margin-top: 0.25rem; }
-    .metric-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.35; }
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
 
-    .stage-box { background: linear-gradient(180deg, #1b1715 0%, #241e1b 100%); border: 1px solid var(--border-strong); border-radius: 0.85rem; padding: 0.45rem; overflow: hidden; }
-    .sow-svg { width: 100%; height: auto; display: block; max-height: 310px; }
-    #sowBodyGroup { transform-box: fill-box; transform-origin: 50% 80%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    #sowLegsStanding { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s; }
-    #sowLegsLying { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s; }
-    #pigletGroup { transform-box: fill-box; transform-origin: 50% 80%; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1); }
-    #airJetPlume { transform-box: fill-box; transform-origin: left center; transition: opacity 0.25s, transform 0.25s; }
-    @keyframes airPulse { 0%, 100% { transform: scaleX(0.96); } 50% { transform: scaleX(1.06); } }
-    .jet-active { animation: 0.38s ease-in-out infinite airPulse; }
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+    }
 
-    .table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .data-table { width: 100%; min-width: 360px; border-collapse: collapse; font-size: 0.86rem; }
-    .data-table th, .data-table td { text-align: left; padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--border-subtle); }
-    .data-table th { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
 
-    .toast-banner { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%) translateY(14px); z-index: 60; width: calc(100% - 2rem); max-width: 380px; background-color: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.85rem; font-weight: 600; text-align: center; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
-    .toast-banner.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .brand-mark {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.4);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-left: -1.25rem;
+      margin-right: -1.25rem;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-inset);
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+
+    @media (min-width: 880px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-tabs {
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    /* Superfícies fluidas */
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.35rem;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+
+    @media (min-width: 640px) {
+      .surface {
+        padding: 1.85rem;
+      }
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.1rem;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .surface-subtle:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background-color: var(--bg-inset);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pill.is-danger {
+      background-color: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .pill.is-safe {
+      background-color: var(--safe-soft);
+      border-color: var(--safe-border);
+      color: var(--safe-text);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      min-height: 44px;
+      border-radius: 0.85rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.85rem;
+      min-height: 36px;
+      font-size: 0.78rem;
+      border-radius: 0.65rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-inset);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      color: var(--accent-bright);
+      border-color: var(--border-strong);
+    }
+
+    .btn-group-responsive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    @media (min-width: 560px) {
+      .btn-group-responsive {
+        display: flex;
+        flex-wrap: wrap;
+        width: auto;
+      }
+    }
+
+    /* Seções e Tipografia Editorial */
+    .section-block {
+      padding-top: 3rem;
+      padding-bottom: 3.5rem;
+      scroll-margin-top: 90px;
+    }
+
+    @media (min-width: 768px) {
+      .section-block {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+        scroll-margin-top: 72px;
+      }
+    }
+
+    .section-divider {
+      height: 1px;
+      border: 0;
+      background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+      margin: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-bright);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: clamp(1.65rem, 4.4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: 1.12;
+    }
+
+    .section-lead {
+      margin: 0 0 2rem;
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 68ch;
+      line-height: 1.7;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-strip {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        padding: 1.5rem 0;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.15rem;
+      }
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-value {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.45rem, 3.5vw, 2.05rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .metric-value.is-accent {
+      color: var(--accent-bright);
+    }
+
+    .metric-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+    }
+
+    .metric-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+      line-height: 1.4;
+    }
+
+    /* Palco da Animação */
+    .stage-box {
+      background: radial-gradient(circle at 50% 0%, #231e1c 0%, #151211 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.1rem;
+      padding: 0.55rem;
+      overflow: hidden;
+      box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .sow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 320px;
+    }
+
+    #sowBodyGroup {
+      transform-box: fill-box;
+      transform-origin: 50% 80%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #sowLegsStanding {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    #sowLegsLying {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    #pigletGroup {
+      transform-box: fill-box;
+      transform-origin: 50% 80%;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #airJetPlume {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    @keyframes airPulse {
+      0%, 100% { transform: scaleX(0.96); }
+      50% { transform: scaleX(1.05); }
+    }
+
+    .jet-active {
+      animation: 0.36s ease-in-out infinite airPulse;
+    }
+
+    /* Tabela limpa */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+      width: 100%;
+      min-width: 360px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table th {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    /* Listas limpas */
+    .clean-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 1.25rem;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      width: calc(100% - 2rem);
+      max-width: 340px;
+      background-color: var(--bg-surface-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <div class="header-top-row">
-        <a href="#top" data-nav-view="all" data-scroll-target="top" class="brand-group">
-          <div class="brand-mark mono" aria-hidden="true">PIG</div>
+        <a href="#top" class="brand-group">
+          <div class="brand-mark display-font" aria-hidden="true">PIG</div>
           <div style="min-width: 0;">
-            <div class="brand-title">Projeto Pig</div>
+            <div class="brand-title display-font">Projeto Pig</div>
             <div class="brand-subtitle">IFPR Assis Chateaubriand • IF TECH / IFAGROTECH 2026</div>
           </div>
         </a>
@@ -155,168 +641,195 @@
         </button>
       </div>
       <nav class="nav-tabs" aria-label="Navegação principal do Projeto Pig">
-        <a href="#top" class="nav-tab" data-nav-view="all" data-scroll-target="top" aria-current="page">Tudo</a>
-        <a href="#problematica" class="nav-tab" data-nav-view="problematica" data-scroll-target="problematica">1. Problemática</a>
-        <a href="#projeto" class="nav-tab" data-nav-view="projeto" data-scroll-target="projeto">2. O Projeto</a>
-        <a href="#dados-treino" class="nav-tab" data-nav-view="dados-treino" data-scroll-target="dados-treino">3. Dados e Treino</a>
-        <a href="#equipe-referencias" class="nav-tab" data-nav-view="equipe-referencias" data-scroll-target="equipe-referencias">4. Equipe</a>
+        <a href="#problematica" class="nav-tab is-active" data-scroll-spy="problematica">Problemática</a>
+        <a href="#projeto" class="nav-tab" data-scroll-spy="projeto">O Projeto</a>
+        <a href="#dados-treino" class="nav-tab" data-scroll-spy="dados-treino">Dados e Simulação</a>
+        <a href="#equipe-referencias" class="nav-tab" data-scroll-spy="equipe-referencias">Equipe e Referências</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <section id="problematica" class="section-block" data-section-id="problematica">
+    <!-- 1. PROBLEMÁTICA -->
+    <section id="problematica" class="section-block">
       <div class="container">
-        <div class="kicker mono">1. Problemática</div>
-        <h1 class="section-title">Esmagamento de Leitões pela Matriz na Suinocultura Neonatal</h1>
+        <div class="eyebrow">01 • Contexto e Relevância</div>
+        <h1 class="section-title hero-title">Esmagamento de Leitões pela Matriz na Suinocultura Neonatal</h1>
         <p class="section-lead">
-          O esmagamento de leitões pela matriz é uma das principais causas de mortalidade neonatal na suinocultura, com impactos diretos sobre o bem-estar animal e a produtividade das granjas. Reconhecer animais nas baias de maternidade envolve desafios como oclusão, variação de iluminação e objetos visualmente semelhantes a leitões, como lâmpadas de aquecimento e equipamentos.
+          O esmagamento de leitões pela matriz é uma das principais causas de mortalidade neonatal na suinocultura, afetando diretamente o bem-estar animal e a produtividade das granjas. Reconhecer os animais nas baias de maternidade envolve desafios reais como oclusão, variações de iluminação e objetos visualmente semelhantes a leitões, como lâmpadas de aquecimento e equipamentos.
         </p>
 
-        <div class="grid-4" style="margin-bottom: 1.25rem;">
-          <div class="card-inset" style="padding: 0.9rem;">
-            <div class="metric-value mono">33,8% a 55%</div>
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <div class="metric-value is-accent">33,8% a 55%</div>
             <div class="metric-label">Mortes antes do desmame</div>
-            <div class="metric-sub">Esmagamento conforme o sistema de criação</div>
+            <div class="metric-sub">Por esmagamento conforme o sistema</div>
           </div>
-          <div class="card-inset" style="padding: 0.9rem;">
-            <div class="metric-value mono">2º Lugar</div>
+          <div class="metric-item">
+            <div class="metric-value">2º Lugar</div>
             <div class="metric-label">Produtor no Brasil</div>
-            <div class="metric-sub">Paraná • 21,2% dos abates nacionais (2025)</div>
+            <div class="metric-sub">Paraná • 21,2% dos abates (2025)</div>
           </div>
-          <div class="card-inset" style="padding: 0.9rem;">
-            <div class="metric-value mono">~950 mil</div>
-            <div class="metric-label">Maior rebanho do Brasil</div>
+          <div class="metric-item">
+            <div class="metric-value">~950 mil</div>
+            <div class="metric-label">Maior rebanho nacional</div>
             <div class="metric-sub">Município de Toledo (IBGE, 2024)</div>
           </div>
-          <div class="card-inset" style="padding: 0.9rem;">
-            <div class="metric-value mono">Simulado</div>
+          <div class="metric-item">
+            <div class="metric-value">Simulado</div>
             <div class="metric-label">Validação laboratorial</div>
-            <div class="metric-sub">Granja real pendente após Comitê de Ética</div>
+            <div class="metric-sub">Granja real após Comitê de Ética</div>
           </div>
         </div>
 
         <div class="grid-2">
-          <div class="card">
-            <h2 style="margin: 0 0 0.5rem 0; font-size: 1.05rem;">Gravidade do Problema Neonatal</h2>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
-              O esmagamento pela matriz responde por <strong>33,8% a 55%</strong> das mortes de leitões antes do desmame, conforme o sistema de criação, sendo a principal causa de mortalidade nessa fase (MUNS; NUNTAPAITOON; TUMMARUK, 2016; LIU et al., 2022).
+          <div class="surface">
+            <h2 style="margin: 0 0 0.65rem 0; font-size: 1.15rem;">Gravidade do Problema Neonatal</h2>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--text-secondary);">
+              O esmagamento pela matriz responde por <strong>33,8% a 55%</strong> das mortes de leitões antes do desmame, conforme o sistema de criação, consolidando-se como a principal causa de mortalidade nessa fase crítica (MUNS; NUNTAPAITOON; TUMMARUK, 2016; LIU et al., 2022).
             </p>
           </div>
-          <div class="card">
-            <h2 style="margin: 0 0 0.5rem 0; font-size: 1.05rem;">Contexto Regional do Paraná e Toledo</h2>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
-              O Paraná é o segundo maior produtor de suínos do país, responsável por <strong>21,2%</strong> dos abates nacionais em 2025, e o município de Toledo possui o maior rebanho suíno do Brasil, com cerca de <strong>950 mil cabeças</strong> (IBGE, 2024).
+          <div class="surface">
+            <h2 style="margin: 0 0 0.65rem 0; font-size: 1.15rem;">Relevância Regional no Oeste do Paraná</h2>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--text-secondary);">
+              O Paraná ocupa o posto de segundo maior produtor de suínos do país, respondendo por <strong>21,2%</strong> dos abates nacionais em 2025, enquanto Toledo detém o maior rebanho suíno do Brasil, com cerca de <strong>950 mil cabeças</strong> (IBGE, 2024).
             </p>
           </div>
         </div>
 
-        <div class="btn-group-responsive" style="margin-top: 1.25rem;">
-          <a href="#projeto" data-nav-view="projeto" data-scroll-target="projeto" class="btn btn-primary">Avançar para 2. O Projeto →</a>
-          <a href="#dados-treino" data-nav-view="dados-treino" data-scroll-target="dados-treino" class="btn btn-secondary">Ir para 3. Dados e Treino</a>
+        <div class="btn-group-responsive" style="margin-top: 1.75rem;">
+          <a href="#teste-jato-de-ar" class="btn btn-primary">Ver Simulação do Jato de Ar ↓</a>
+          <a href="#projeto" class="btn btn-secondary">Conhecer a Arquitetura</a>
         </div>
       </div>
     </section>
 
-    <section id="projeto" class="section-block" data-section-id="projeto">
+    <hr class="section-divider">
+
+    <!-- 2. O PROJETO -->
+    <section id="projeto" class"section-block">
       <div class="container">
-        <div class="kicker mono">2. O Projeto</div>
+        <div class="eyebrow">02 • Solução Proposta</div>
         <h2 class="section-title">Visão Computacional em Hardware de Baixo Custo e Atuação Pneumática</h2>
         <p class="section-lead">
-          Desenvolvimento de um sistema de visão computacional para detecção de matrizes e leitões em baias de maternidade, rodando em hardware de baixo custo (Raspberry Pi) com acionamento de jatos de ar pela válvula quando houver risco de esmagamento. Quando a porca levanta — por exemplo, para comer — e volta a deitar, o sistema dispara o jato de ar para afastar o leitãozinho para a zona segura.
+          O sistema identifica matrizes e leitões em tempo real diretamente em um <strong>Raspberry Pi</strong>. Sempre que a porca se levanta — por exemplo, para se alimentar — e inicia o movimento de deitar novamente com um leitão na zona crítica, uma válvula pneumática dispara um jato de ar direcionado para conduzir o filhote à área segura.
         </p>
 
-        <div class="grid-2" style="margin-bottom: 1.25rem;">
-          <div class="card">
-            <h3 style="margin: 0 0 0.65rem 0; font-size: 1.05rem;">Objetivos do Projeto</h3>
-            <ul style="margin: 0; padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.9rem; display: grid; gap: 0.45rem;">
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="surface">
+            <h3 style="margin: 0 0 0.85rem 0; font-size: 1.12rem;">Objetivos do Projeto</h3>
+            <ul class="clean-list">
               <li>Detectar o risco em tempo real e afastar o leitão antes que a porca deite;</li>
-              <li>Detectar porca e leitão pela câmera da baia de maternidade;</li>
+              <li>Identificar matriz e leitões pela câmera da baia de maternidade;</li>
               <li>Acionar jatos de ar pela válvula quando houver risco de esmagamento;</li>
-              <li>Diminuir a taxa de mortalidade de leitões em baias de maternidade;</li>
-              <li>Rodar tudo em hardware de baixo custo (Raspberry Pi).</li>
+              <li>Reduzir a taxa de mortalidade neonatal em baias de maternidade;</li>
+              <li>Operar integralmente em hardware de baixo custo (Raspberry Pi).</li>
             </ul>
           </div>
 
-          <div class="card">
-            <h3 style="margin: 0 0 0.65rem 0; font-size: 1.05rem;">Modelos Sintéticos e Ambiente Controlado</h3>
-            <p style="margin: 0 0 0.65rem 0; font-size: 0.9rem; color: var(--text-secondary);">
-              A validação é realizada em ambiente laboratorial controlado, em uma baia experimental instrumentada com câmera e sistema de acionamento, utilizando modelos sintéticos:
+          <div class="surface">
+            <h3 style="margin: 0 0 0.85rem 0; font-size: 1.12rem;">Modelos Sintéticos e Ambiente Controlado</h3>
+            <p style="margin: 0 0 0.85rem 0; font-size: 0.92rem; color: var(--text-secondary);">
+              A validação experimental ocorre em ambiente laboratorial controlado, em uma baia instrumentada com câmera e sistema pneumático, utilizando modelos físicos em escala real:
             </p>
-            <ul style="margin: 0; padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.9rem; display: grid; gap: 0.45rem;">
-              <li><strong>Matriz impressa em plotter</strong> (tamanho e cor reais);</li>
-              <li><strong>Leitão impresso em 3D</strong> (tamanho e cor reais).</li>
+            <ul class="clean-list">
+              <li><strong>Matriz impressa em plotter</strong> (dimensões e tonalidade reais);</li>
+              <li><strong>Leitão impresso em 3D</strong> (dimensões e tonalidade reais).</li>
             </ul>
           </div>
         </div>
 
-        <div class="card">
-          <h3 style="margin: 0 0 0.95rem 0; font-size: 1.05rem;">Arquitetura do Protótipo e Estado de Cada Etapa</h3>
-          <div class="grid-3">
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">1. Câmera IP</div>
-              <div style="font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem;">Intelbras VIP 1230, via RTSP</div>
-              <div class="badge is-safe" style="margin-top: 0.5rem;">Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">2. Raspberry Pi</div>
-              <div style="font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem;">Operação YOLO11n (Ultralytics)</div>
-              <div class="badge is-safe" style="margin-top: 0.5rem;">Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">3. Lógica de Risco</div>
-              <div style="font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem;">Postura + zona de risco + tempo</div>
-              <div class="badge is-safe" style="margin-top: 0.5rem;">Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">4. Relé e Válvula</div>
-              <div style="font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem;">GPIO aciona a válvula pneumática</div>
-              <div class="badge is-safe" style="margin-top: 0.5rem;">Funcionando</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">5. Jato de Ar</div>
-              <div style="font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem;">Testado na maquete • Canos PVC</div>
-              <div class="badge" style="margin-top: 0.5rem;">Em montagem</div>
-            </div>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">6. Condição Atual</div>
-              <div style="font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem;">Detector funcional em ambiente simulado</div>
-              <div class="badge" style="margin-top: 0.5rem;">Falta teste real</div>
-            </div>
+        <div class="surface">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 1.25rem;">
+            <h3 style="margin: 0; font-size: 1.15rem;">Arquitetura do Protótipo e Status das Etapas</h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Fluxo de processamento ponta a ponta</span>
           </div>
 
-          <div class="btn-group-responsive" style="margin-top: 1.2rem;">
-            <a href="#teste-jato-de-ar" data-nav-view="dados-treino" data-scroll-target="teste-jato-de-ar" class="btn btn-primary">Testar Animação do Jato de Ar →</a>
-            <a href="#dados-treino" data-nav-view="dados-treino" data-scroll-target="dados-treino" class="btn btn-secondary">Ver Métricas e Treino</a>
+          <div class="grid-3">
+            <div class="surface-subtle">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">01 • Captura</span>
+                <span class="pill is-safe"><span class="pill-dot"></span>Funcionando</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.96rem;">Câmera IP Intelbras VIP 1230</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Transmissão contínua via protocolo RTSP.</div>
+            </div>
+
+            <div class="surface-subtle">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">02 • Inferência</span>
+                <span class="pill is-safe"><span class="pill-dot"></span>Funcionando</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.96rem;">Raspberry Pi + YOLO11n</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Detecção local em borda via Ultralytics.</div>
+            </div>
+
+            <div class="surface-subtle">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">03 • Decisão</span>
+                <span class="pill is-safe"><span class="pill-dot"></span>Funcionando</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.96rem;">Lógica de Risco Espacial</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Cruzamento de postura, zona crítica e tempo.</div>
+            </div>
+
+            <div class="surface-subtle">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">04 • Controle</span>
+                <span class="pill is-safe"><span class="pill-dot"></span>Funcionando</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.96rem;">Relé e Válvula Pneumática</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Acionamento elétrico via pinos GPIO.</div>
+            </div>
+
+            <div class="surface-subtle">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">05 • Atuação</span>
+                <span class="pill">Em montagem</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.96rem;">Linha de Jato de Ar (PVC)</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Validado na maquete; tubulação em montagem.</div>
+            </div>
+
+            <div class="surface-subtle">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="mono" style="font-size: 0.74rem; color: var(--text-muted);">06 • Estágio</span>
+                <span class="pill">Falta teste real</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.96rem;">Ambiente Simulado Ativo</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Aguardando aprovação do Comitê de Ética.</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <section id="dados-treino" class="section-block" data-section-id="dados-treino">
+<!-- 3. DADOS, TREINO E SIMULAÇÃO DO DESENHO -->
+    <section id="dados-treino" class="section-block">
       <div class="container">
-        <div class="kicker mono">3. Dados e Treino</div>
-        <h2 class="section-title">Dataset, Métricas do YOLO11n e Simulação de Postura</h2>
+        <div class="eyebrow">03 • Desempenho e Funcionamento</div>
+        <h2 class="section-title">Dataset, Métricas do YOLO11n e Simulação do Jato de Ar</h2>
         <p class="section-lead">
-          Treinamento com modelo <strong>YOLO11n pré-treinado</strong> (biblioteca <strong>Ultralytics</strong>, <strong>60 épocas</strong>, imagens de <strong>480 px</strong>) em dataset de <strong>1.442 imagens</strong> (classes <em>pig</em> e <em>piglet</em>: <strong>1.008 treino</strong>, <strong>217 validação</strong> e <strong>217 teste</strong>), com correção de vazamento entre splits, triagem e remoção por qualidade de imagem e distribuição e balanceamento das classes.
+          Treinamento realizado com o modelo <strong>YOLO11n pré-treinado</strong> (biblioteca <strong>Ultralytics</strong>, <strong>60 épocas</strong>, resolução de <strong>480 px</strong>) sobre um conjunto curado de <strong>1.442 imagens</strong> (classes <em>pig</em> e <em>piglet</em>: <strong>1.008 treino</strong>, <strong>217 validação</strong> e <strong>217 teste</strong>), após remoção de vazamento entre splits, triagem de qualidade e balanceamento.
         </p>
 
-        <div class="card" style="margin-bottom: 1.25rem;">
-          <h3 style="margin: 0 0 0.95rem 0; font-size: 1.05rem;">Resultados Registrados no Treinamento</h3>
-          <div class="grid-4" style="margin-bottom: 1.15rem;">
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div class="metric-value mono">0,941</div>
+        <div class="surface" style="margin-bottom: 2rem;">
+          <h3 style="margin: 0 0 1.15rem 0; font-size: 1.12rem;">Resultados Registrados no Conjunto de Teste</h3>
+
+          <div class="metrics-strip" style="border-top: none; padding-top: 0; margin-bottom: 1.25rem;">
+            <div class="metric-item">
+              <div class="metric-value is-accent">0,941</div>
               <div class="metric-label">Precisão geral</div>
             </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div class="metric-value mono">0,897</div>
+            <div class="metric-item">
+              <div class="metric-value is-accent">0,897</div>
               <div class="metric-label">Recall geral</div>
             </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div class="metric-value mono">0,950</div>
+            <div class="metric-item">
+              <div class="metric-value is-accent">0,950</div>
               <div class="metric-label">mAP50 geral</div>
             </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div class="metric-value mono">0,693</div>
+            <div class="metric-item">
+              <div class="metric-value">0,693</div>
               <div class="metric-label">mAP50-95 geral</div>
             </div>
           </div>
@@ -325,81 +838,87 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Classe</th>
-                  <th>Detectados</th>
-                  <th>Perdidos</th>
-                  <th>Recall</th>
+                  <th>Classe avaliada</th>
+                  <th>Instâncias detectadas</th>
+                  <th>Não detectadas</th>
+                  <th>Recall por classe</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Porca</strong> (<em>pig</em>)</td>
+                  <td><strong>Porca</strong> <span style="color: var(--text-muted);">(pig)</span></td>
                   <td class="mono">223 de 231</td>
                   <td class="mono">8</td>
-                  <td class="mono"><strong>96,5%</strong></td>
+                  <td class="mono" style="color: var(--accent-bright);"><strong>96,5%</strong></td>
                 </tr>
                 <tr>
-                  <td><strong>Leitão</strong> (<em>piglet</em>)</td>
+                  <td><strong>Leitão</strong> <span style="color: var(--text-muted);">(piglet)</span></td>
                   <td class="mono">1.249 de 1.367</td>
                   <td class="mono">116</td>
-                  <td class="mono"><strong>91,4%</strong></td>
+                  <td class="mono" style="color: var(--accent-bright);"><strong>91,4%</strong></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div id="teste-jato-de-ar" class="card" style="margin-bottom: 1.25rem;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.85rem;">
-            <h3 style="margin: 0; font-size: 1.05rem;">Animação: Porca Deitando e Disparo do Jato de Ar</h3>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
-              <span id="postureStatusPill" class="badge mono">Postura: Em pé</span>
-              <span id="jetStatusPill" class="badge mono">Jato: Em espera</span>
+        <!-- SIMULAÇÃO INTERATIVA DO DESENHO -->
+        <div id="teste-jato-de-ar" class="surface">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
+            <div>
+              <h3 style="margin: 0; font-size: 1.2rem;">Simulação Interativa: Porca Deitando e Jato de Ar</h3>
+              <p style="margin: 0.3rem 0 0 0; font-size: 0.9rem; color: var(--text-secondary);">
+                Teste o comportamento do sistema quando a matriz volta a deitar e o jato afasta o leitãozinho para a zona segura.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span id="postureStatusPill" class="pill"><span class="pill-dot"></span>Postura: Em pé</span>
+              <span id="jetStatusPill" class="pill"><span class="pill-dot"></span>Jato: Em espera</span>
             </div>
           </div>
 
-          <p style="margin: 0 0 1rem 0; font-size: 0.88rem; color: var(--text-secondary);">
-            A porca levanta — por exemplo, para comer — e, quando volta a deitar, o sistema dispara o jato de ar para afastar o leitãozinho para a zona segura antes de ela concluir a descida.
-          </p>
-
-          <div class="stage-box" style="margin-bottom: 1rem;">
-            <svg id="sowSceneSvg" class="sow-svg" viewBox="0 0 760 280" role="img" aria-label="Ilustração de uma porca levantando ou deitando com jato de ar e leitãozinho">
+          <div class="stage-box" style="margin-bottom: 1.15rem;">
+            <svg id="sowSceneSvg" class="sow-svg" viewBox="0 0 760 280" role="img" aria-label="Ilustração interativa de uma porca levantando ou deitando com jato de ar e leitãozinho">
               <defs>
                 <linearGradient id="sowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f4c5b5" />
-                  <stop offset="65%" stop-color="#e29880" />
-                  <stop offset="100%" stop-color="#c6765e" />
+                  <stop offset="0%" stop-color="#f6cbbd" />
+                  <stop offset="65%" stop-color="#e39a83" />
+                  <stop offset="100%" stop-color="#c4745c" />
                 </linearGradient>
                 <linearGradient id="pigletGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fde3da" />
-                  <stop offset="100%" stop-color="#e89b84" />
+                  <stop offset="0%" stop-color="#fde5dd" />
+                  <stop offset="100%" stop-color="#e99d86" />
                 </linearGradient>
                 <linearGradient id="airGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
-                  <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.06" />
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78" />
+                  <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.04" />
                 </linearGradient>
               </defs>
 
-              <rect x="6" y="6" width="748" height="268" rx="14" fill="#181514" stroke="#473c38" stroke-width="1.5" />
-              <line x1="28" y1="224" x2="732" y2="224" stroke="#6d5851" stroke-width="2" stroke-dasharray="8 6" />
+              <rect x="6" y="6" width="748" height="268" rx="14" fill="#171413" stroke="#3c3330" stroke-width="1.5" />
+              <line x1="28" y1="224" x2="732" y2="224" stroke="#63514b" stroke-width="2" stroke-dasharray="8 6" />
 
-              <rect x="565" y="138" width="152" height="76" rx="10" fill="#172530" fill-opacity="0.75" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5 4" />
-              <text x="641" y="168" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">ZONA SEGURA</text>
-              <text x="641" y="188" text-anchor="middle" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="11">Afastamento pelo jato</text>
+      <!-- Zona Segura -->
+              <rect x="565" y="138" width="152" height="76" rx="12" fill="#132631" fill-opacity="0.82" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="641" y="168" text-anchor="middle" fill="#bae6fd" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">ZONA SEGURA</text>
+              <text x="641" y="188" text-anchor="middle" fill="#e0f2fe" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Afastamento pelo jato</text>
 
+              <!-- Bico Pneumático -->
               <g id="airNozzleGroup">
-                <rect x="26" y="156" width="42" height="26" rx="5" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5" />
+                <rect x="26" y="156" width="42" height="26" rx="6" fill="#475569" stroke="#cbd5e1" stroke-width="1.5" />
                 <polygon points="68,159 88,164 88,174 68,179" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" />
-                <text x="57" y="200" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10.5">JATO DE AR</text>
+                <text x="57" y="200" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">VÁLVULA AR</text>
               </g>
 
+              <!-- Pluma de Ar -->
               <g id="airJetPlume" opacity="0">
-                <polygon points="92,169 325,132 325,206" fill="url(#airGrad)" />
-                <line x1="98" y1="158" x2="295" y2="148" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 6" />
-                <line x1="98" y1="169" x2="318" y2="169" stroke="#f0f9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 6" />
-                <line x1="98" y1="180" x2="295" y2="190" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 6" />
+                <polygon points="92,169 340,130 340,208" fill="url(#airGrad)" />
+                <line x1="98" y1="158" x2="310" y2="147" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 6" />
+                <line x1="98" y1="169" x2="332" y2="169" stroke="#f0f9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 6" />
+                <line x1="98" y1="180" x2="310" y2="191" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 6" />
               </g>
 
+              <!-- Matriz (Porca) -->
               <g id="sowRootGroup">
                 <g id="sowLegsStanding" opacity="1">
                   <rect x="182" y="176" width="16" height="48" rx="6" fill="#c6765e" stroke="#6e3525" stroke-width="1.6" />
@@ -422,10 +941,11 @@
                   <circle cx="385" cy="146" r="2.2" fill="#54271b" />
                   <circle cx="392" cy="146" r="2.2" fill="#54271b" />
                   <circle cx="362" cy="133" r="3.4" fill="#24120d" />
-                  <text x="256" y="149" text-anchor="middle" fill="#471a0f" font-family="Inter, sans-serif" font-size="14.5" font-weight="800">Porca</text>
+                  <text x="256" y="149" text-anchor="middle" fill="#471a0f" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800">Porca</text>
                 </g>
               </g>
 
+              <!-- Leitãozinho -->
               <g id="pigletGroup">
                 <rect x="444" y="200" width="7" height="22" rx="3" fill="#cf7f67" stroke="#6e3525" stroke-width="1.3" />
                 <rect x="458" y="200" width="7" height="22" rx="3" fill="#e29880" stroke="#6e3525" stroke-width="1.3" />
@@ -440,115 +960,74 @@
                 <circle cx="523.5" cy="182.5" r="1.3" fill="#54271b" />
                 <circle cx="527.5" cy="182.5" r="1.3" fill="#54271b" />
                 <circle cx="513" cy="176" r="2.2" fill="#24120d" />
-                <text x="474" y="188" text-anchor="middle" fill="#471a0f" font-family="Inter, sans-serif" font-size="11" font-weight="800">Leitãozinho</text>
+                <text x="474" y="188" text-anchor="middle" fill="#471a0f" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">Leitãozinho</text>
               </g>
 
-              <text id="sceneCaptionText" x="28" y="34" fill="#f5d5ca" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">PORCA EM PÉ (LEVANTADA PARA COMER) • PRONTA PARA VOLTAR A DEITAR</text>
+              <text id="sceneCaptionText" x="28" y="34" fill="#f5d5ca" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">PORCA EM PÉ (LEVANTADA PARA COMER) • PRONTA PARA VOLTAR A DEITAR</text>
             </svg>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-            <div class="btn-group-responsive">
+          </div>      
+    <div class="btn-group-responsive">
               <button type="button" id="btnStandUp" class="btn btn-secondary">1. Porca em Pé</button>
               <button type="button" id="btnLieDown" class="btn btn-primary">2. Voltar a Deitar (Dispara Jato)</button>
               <button type="button" id="btnTriggerJet" class="btn btn-secondary">Disparo Manual</button>
               <button type="button" id="btnAutoDemo" class="btn btn-secondary" aria-pressed="false">Ciclo Automático</button>
               <button type="button" id="btnResetScene" class="btn btn-secondary">Reiniciar</button>
             </div>
-            <div class="mono" style="font-size: 0.78rem; color: var(--text-muted);">
-              Disparos na sessão: <strong id="jetCounterValue" style="color: var(--text-primary);">0</strong>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">
+              Acionamentos na sessão: <strong id="jetCounterValue" class="mono" style="color: var(--text-primary);">0</strong>
             </div>
           </div>
 
-          <div id="jetFeedbackBox" class="card-inset" style="padding: 0.85rem 1rem; margin-top: 0.85rem; font-size: 0.86rem; color: var(--text-secondary);">
-            <strong>1. Porca em pé:</strong> quando você tocar em <strong>2. Voltar a Deitar</strong>, o sistema detecta o movimento e aciona o jato de ar para afastar o leitãozinho para a <strong>Zona Segura</strong>.
-          </div>
-        </div>
-
-        <div id="treino-local-postura" class="card">
-          <h3 style="margin: 0 0 0.5rem 0; font-size: 1.05rem;">Teste Local de Classificação de Postura</h3>
-          <p style="margin: 0 0 1rem 0; font-size: 0.88rem; color: var(--text-secondary);">
-            Registre exemplos locais de <strong>Porca em pé</strong> e <strong>Porca deitada</strong> para simular a inferência no navegador (estes contadores são apenas demonstrativos e não alteram os resultados oficiais das 1.442 imagens).
-          </p>
-
-          <div class="btn-group-responsive" style="margin-bottom: 1rem;">
-            <button type="button" id="btnTrainStanding" class="btn btn-secondary">+ Amostra: Porca em Pé</button>
-            <button type="button" id="btnTrainLying" class="btn btn-secondary">+ Amostra: Porca Deitada</button>
-            <button type="button" id="btnTestPosture" class="btn btn-primary">Testar Postura Atual</button>
-            <button type="button" id="btnResetTraining" class="btn btn-secondary">Zerar</button>
-          </div>
-
-          <div class="grid-4" style="margin-bottom: 0.9rem;">
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionStandingCount" class="metric-value mono">0</div>
-              <div class="metric-label">Porca em pé</div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionLyingCount" class="metric-value mono">0</div>
-              <div class="metric-label">Porca deitada</div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionTestsCount" class="metric-value mono">0</div>
-              <div class="metric-label">Testes feitos</div>
-            </div>
-            <div class="card-inset" style="padding: 0.85rem;">
-              <div id="sessionConfidenceVal" class="metric-value mono">—</div>
-              <div class="metric-label">Confiança</div>
-            </div>
-          </div>
-
-          <div id="trainingLogBox" class="card-inset" style="padding: 0.85rem 1rem; font-size: 0.86rem; color: var(--text-secondary);">
-            Nenhuma amostra registrada nesta sessão ainda.
-          </div>
-
-          <div class="btn-group-responsive" style="margin-top: 1.2rem;">
-            <a href="#equipe-referencias" data-nav-view="equipe-referencias" data-scroll-target="equipe-referencias" class="btn btn-secondary">Avançar para 4. Equipe e Referências →</a>
+          <div id="jetFeedbackBox" class="surface-subtle" style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
+            <strong>Porca em pé:</strong> ao acionar <strong>2. Voltar a Deitar</strong>, o sistema identifica o movimento de descida e dispara o jato de ar para conduzir o leitãozinho até a <strong>Zona Segura</strong>.
           </div>
         </div>
       </div>
     </section>
 
-    <section id="equipe-referencias" class="section-block" data-section-id="equipe-referencias">
+    <hr class="section-divider">
+
+    <!-- 4. EQUIPE, APOIO E REFERÊNCIAS -->
+    <section id="equipe-referencias" class="section-block">
       <div class="container">
-        <div class="kicker mono">4. Equipe, Apoio e Referências</div>
-        <h2 class="section-title">Participantes, Coordenação, Apoio e Referências</h2>
+        <div class="eyebrow">04 • Autoria e Embasa­mento</div>
+        <h2 class="section-title">Equipe, Apoio Institucional e Referências</h2>
         <p class="section-lead">
           Projeto desenvolvido no <strong>IFPR — Campus Assis Chateaubriand</strong> no âmbito do <strong>IF TECH</strong> (XIV Feira de Inovação Tecnológica do IFPR - Campus Assis Chateaubriand), <strong>IFAGROTECH</strong> (V Workshop de Tecnologias Agroindustriais do IFPR - Campus Assis Chateaubriand) e <strong>SEPIN</strong>.
         </p>
 
-        <div class="grid-2" style="margin-bottom: 1.25rem;">
-          <div id="equipe-projeto" class="card">
-            <h3 style="margin: 0 0 0.85rem 0; font-size: 1.05rem;">Equipe do Projeto</h3>
-            <div style="display: grid; gap: 0.7rem;">
-              <div class="card-inset" style="padding: 0.85rem;">
-                <div style="font-weight: 800;">Murilo Dalla Barba Temporini</div>
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div id="equipe-projeto" class="surface">
+            <h3 style="margin: 0 0 1rem 0; font-size: 1.12rem;">Equipe do Projeto</h3>
+            <div style="display: grid; gap: 0.75rem;">
+              <div class="surface-subtle">
+                <div style="font-weight: 700; font-size: 0.96rem;">Murilo Dalla Barba Temporini</div>
                 <div style="font-size: 0.82rem; color: var(--text-muted);">Participante do Projeto</div>
-                <div class="mono" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.25rem; word-break: break-all;">
+                <div class="mono" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.3rem; word-break: break-all;">
                   <a href="mailto:20261ac0080032@estudantes.ifpr.edu.br" style="color: inherit; text-decoration: underline;">20261ac0080032@estudantes.ifpr.edu.br</a>
                 </div>
               </div>
-              <div class="card-inset" style="padding: 0.85rem;">
-                <div style="font-weight: 800;">Pedro Miguel Kliemann</div>
+              <div class="surface-subtle">
+                <div style="font-weight: 700; font-size: 0.96rem;">Pedro Miguel Kliemann</div>
                 <div style="font-size: 0.82rem; color: var(--text-muted);">Participante do Projeto</div>
-                <div class="mono" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.25rem; word-break: break-all;">
+                <div class="mono" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.3rem; word-break: break-all;">
                   <a href="mailto:20261ac0080061@estudantes.ifpr.edu.br" style="color: inherit; text-decoration: underline;">20261ac0080061@estudantes.ifpr.edu.br</a>
                 </div>
               </div>
-              <div class="card-inset" style="padding: 0.85rem;">
-                <div style="font-weight: 800;">Mestre Sergio Ricardo Ferrazoli</div>
+              <div class="surface-subtle">
+                <div style="font-weight: 700; font-size: 0.96rem;">Mestre Sergio Ricardo Ferrazoli</div>
                 <div style="font-size: 0.82rem; color: var(--text-muted);">Coordenador</div>
               </div>
             </div>
           </div>
-
-          <div id="agradecimentos-instagram" class="card">
-            <h3 style="margin: 0 0 0.85rem 0; font-size: 1.05rem;">Agradecimentos e Divulgação</h3>
-            <p style="margin: 0 0 1rem 0; font-size: 0.88rem; color: var(--text-secondary);">
-              Agradecemos ao <strong>IFPR — Campus Assis Chateaubriand</strong> e à <strong>AGIF (Agência de Inovação do IFPR)</strong> pelo apoio ao projeto, bem como aos eventos <strong>IF TECH</strong>, <strong>IFAGROTECH</strong> e <strong>SEPIN</strong>.
+  <div id="agradecimentos-instagram" class="surface">
+            <h3 style="margin: 0 0 1rem 0; font-size: 1.12rem;">Agradecimentos e Divulgação</h3>
+            <p style="margin: 0 0 1.15rem 0; font-size: 0.92rem; color: var(--text-secondary);">
+              Agradecemos ao <strong>IFPR — Campus Assis Chateaubriand</strong> e à <strong>AGIF (Agência de Inovação do IFPR)</strong> pelo suporte ao desenvolvimento, bem como às comissões do <strong>IF TECH</strong>, <strong>IFAGROTECH</strong> e <strong>SEPIN</strong>.
             </p>
-            <div class="card-inset" style="padding: 0.9rem;">
-              <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem;">
-                <a href="https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram do Projeto Pig (@projeto_pig_ifpr)" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.45rem; border-radius: 0.65rem; background: linear-gradient(135deg, #059669, #10b981); border: 1px solid var(--border-strong); text-decoration: none; flex-shrink: 0;">
+            <div class="surface-subtle">
+              <div style="display: flex; align-items: center; gap: 0.95rem; margin-bottom: 0.9rem;">
+                <a href="https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram do Projeto Pig (@projeto_pig_ifpr)" style="display: inline-flex; align-items: center; justify-content: center; padding: 0.45rem; border-radius: 0.85rem; background: linear-gradient(135deg, #059669, #10b981); text-decoration: none; flex-shrink: 0;">
                   <svg width="64" height="64" viewBox="0 0 80 80" role="img" aria-label="QR Code Instagram">
                     <rect x="0" y="0" width="80" height="80" rx="8" fill="#ffffff" />
                     <rect x="8" y="8" width="20" height="20" rx="3" fill="none" stroke="#064e3b" stroke-width="3.2" />
@@ -579,9 +1058,9 @@
                   </svg>
                 </a>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="font-size: 0.76rem; color: var(--text-muted);">Instagram Oficial</div>
-                  <div class="mono" style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); margin-top: 0.1rem;">@projeto_pig_ifpr</div>
-                  <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.15rem;">Acompanhe os testes e registros da maquete</div>
+                  <div style="font-size: 0.76rem; color: var(--text-muted);">Perfil Oficial</div>
+                  <div class="mono" style="font-size: 0.88rem; font-weight: 600; color: var(--text-primary); margin-top: 0.1rem;">@projeto_pig_ifpr</div>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.2rem;">Acompanhe os registros e ensaios da maquete</div>
                 </div>
               </div>
               <div class="btn-group-responsive">
@@ -595,27 +1074,23 @@
             </div>
           </div>
         </div>
-
-        <div id="referencias-do-site" class="card">
-          <h3 style="margin: 0 0 0.75rem 0; font-size: 1.05rem;">Referências</h3>
-          <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.85rem; color: var(--text-secondary); display: grid; gap: 0.55rem;">
+<div id="referencias-do-site" class="surface">
+          <h3 style="margin: 0 0 0.85rem 0; font-size: 1.12rem;">Referências Bibliográficas e Técnicas</h3>
+          <ul class="clean-list" style="font-size: 0.86rem;">
             <li>
               TEMPORINI, M. D. B.; KLIEMANN, P. M.; FERRAZOLI, S. R. <em>Otimização de Modelos de Visão Computacional e Sistemas de Borda para Mitigação de Perdas Neonatais na Suinocultura: Uma Abordagem Interinstitucional</em>. XIV Feira de Inovação Tecnológica do IFPR - Campus Assis Chateaubriand (IF TECH) e V Workshop de Tecnologias Agroindustriais (IFAGROTECH), 2026.
             </li>
             <li>
-              IBGE — Instituto Brasileiro de Geografia e Estatística. Dados de produção e rebanho suíno (Paraná — 21,2% dos abates nacionais em 2025; Toledo — cerca de 950 mil cabeças, IBGE 2024), citados no material do projeto.
+              IBGE — Instituto Brasileiro de Geografia e Estatística. Dados de produção e rebanho suíno (Paraná — 21,2% dos abates nacionais em 2025; Toledo — cerca de 950 mil cabeças, IBGE 2024).
             </li>
             <li>
-              MUNS, R.; NUNTAPAITOON, M.; TUMMARUK, P. Non-infectious causes of pre-weaning mortality in piglets. <em>Livestock Science</em>, v. 184, p. 46–57, 2016; e LIU et al., 2022, citados no material do projeto.
+              MUNS, R.; NUNTAPAITOON, M.; TUMMARUK, P. Non-infectious causes of pre-weaning mortality in piglets. <em>Livestock Science</em>, v. 184, p. 46–57, 2016; e LIU et al., 2022.
             </li>
             <li>
-              JOCHER, G.; QIU, J. <em>Ultralytics YOLO11</em>. Versão 11.0.0. Ultralytics, 2024, citado no material do projeto.
+              JOCHER, G.; QIU, J. <em>Ultralytics YOLO11</em>. Versão 11.0.0. Ultralytics, 2024.
             </li>
             <li>
               PROJETO PIG IFPR. Perfil oficial no Instagram: <a href="https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==" target="_blank" rel="noopener noreferrer" class="mono" style="color: inherit; text-decoration: underline; word-break: break-all;">https://www.instagram.com/projeto_pig_ifpr?jplx=MWRmOXE5MXYwNHFrYg==</a>.
-            </li>
-            <li>
-              Esta página foi feita com IA.
             </li>
           </ul>
         </div>
@@ -623,20 +1098,19 @@
     </section>
   </main>
 
-  <footer style="padding: 1.75rem 0; background-color: var(--bg-elevated); border-top: 1px solid var(--border-subtle);">
-    <div class="container" style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8rem; color: var(--text-secondary);">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
-        <span style="font-weight: 800; color: var(--text-primary);">Projeto Pig • IFPR Assis Chateaubriand • 2026</span>
-        <a href="#problematica" data-nav-view="problematica" data-scroll-target="problematica" style="color: var(--text-secondary); text-decoration: underline;">Problemática</a>
-        <a href="#projeto" data-nav-view="projeto" data-scroll-target="projeto" style="color: var(--text-secondary); text-decoration: underline;">O Projeto</a>
-        <a href="#dados-treino" data-nav-view="dados-treino" data-scroll-target="dados-treino" style="color: var(--text-secondary); text-decoration: underline;">Dados e Treino</a>
-        <a href="#equipe-referencias" data-nav-view="equipe-referencias" data-scroll-target="equipe-referencias" style="color: var(--text-secondary); text-decoration: underline;">Equipe</a>
-      </div>
-      <div style="font-size: 0.78rem; color: var(--text-muted);">
-        Murilo Dalla Barba Temporini • Pedro Miguel Kliemann • Coord. Mestre Sergio Ricardo Ferrazoli
-      </div>
+  <footer style="padding: 2.25rem 0; border-top: 1px solid var(--border-subtle); background-color: var(--bg-inset);">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.82rem; color: var(--text-secondary);">
       <div>
-        <span class="badge mono" style="font-size: 0.72rem;">Página feita com IA</span>
+        <div style="font-weight: 700; color: var(--text-primary);">Projeto Pig • IFPR Campus Assis Chateaubriand • 2026</div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+          Murilo Dalla Barba Temporini • Pedro Miguel Kliemann • Coord. Mestre Sergio Ricardo Ferrazoli
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <a href="#problematica" style="color: var(--text-secondary); text-decoration: none;">Problemática</a>
+        <a href="#projeto" style="color: var(--text-secondary); text-decoration: none;">O Projeto</a>
+        <a href="#dados-treino" style="color: var(--text-secondary); text-decoration: none;">Dados e Simulação</a>
+        <a href="#equipe-referencias" style="color: var(--text-secondary); text-decoration: none;">Equipe</a>
       </div>
     </div>
   </footer>
@@ -645,6 +1119,7 @@
 
   <script>
     (function () {
+      // Alternância de tema
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggleBtn');
       const themeLabel = document.getElementById('themeToggleLabel');
@@ -656,44 +1131,35 @@
         themeLabel.textContent = nextTheme === 'dark' ? 'Modo Claro' : 'Modo Escuro';
       });
 
-      const navLinks = document.querySelectorAll('[data-nav-view]');
-      const sections = document.querySelectorAll('.section-block');
+      // Scroll-spy suave na navegação
+      const navTabs = document.querySelectorAll('.nav-tab[data-scroll-spy]');
+      const trackedSections = Array.from(navTabs)
+        .map(tab => document.getElementById(tab.dataset.scrollSpy))
+        .filter(Boolean);
 
-      function setActiveView(viewName, scrollTargetId) {
-        document.querySelectorAll('.nav-tab').forEach(tab => {
-          if (tab.dataset.navView === viewName) {
-            tab.setAttribute('aria-current', 'page');
-            tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-          } else {
-            tab.removeAttribute('aria-current');
-          }
-        });
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 150;
+        let currentId = trackedSections[0]?.id;
 
-        sections.forEach(sec => {
-          if (viewName === 'all' || sec.dataset.sectionId === viewName) {
-            sec.classList.remove('is-hidden-view');
-          } else {
-            sec.classList.add('is-hidden-view');
-          }
-        });
-
-        if (scrollTargetId === 'top') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (scrollTargetId) {
-          const targetEl = document.getElementById(scrollTargetId);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        for (const sec of trackedSections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
           }
         }
+
+        navTabs.forEach(tab => {
+          if (tab.dataset.scrollSpy === currentId) {
+            tab.classList.add('is-active');
+          } else {
+            tab.classList.remove('is-active');
+          }
+        });
       }
 
-      navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          setActiveView(link.dataset.navView, link.dataset.scrollTarget);
-        });
-      });
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
 
+      // Simulação do Desenho (Porca + Jato de Ar + Leitãozinho)
       let sowPosture = 'standing';
       let jetCount = 0;
       let autoInterval = null;
@@ -717,8 +1183,8 @@
 
         airJetPlume.style.opacity = '1';
         airJetPlume.classList.add('jet-active');
-        jetPill.textContent = 'Jato: Ativado';
-        jetPill.className = 'badge is-danger mono';
+        jetPill.innerHTML = '<span class="pill-dot"></span>Jato: Ativado';
+        jetPill.className = 'pill is-danger';
 
         pigletGroup.style.transform = 'translateX(158px) translateY(0px)';
         feedbackBox.innerHTML = reasonText;
@@ -726,8 +1192,8 @@
         jetTimeout = setTimeout(() => {
           airJetPlume.style.opacity = '0';
           airJetPlume.classList.remove('jet-active');
-          jetPill.textContent = 'Jato: Em espera';
-          jetPill.className = 'badge mono';
+          jetPill.innerHTML = '<span class="pill-dot"></span>Jato: Em espera';
+          jetPill.className = 'pill';
         }, 1600);
       }
 
@@ -739,10 +1205,10 @@
         legsLying.style.opacity = '0';
         pigletGroup.style.transform = 'translateX(0px) translateY(0px)';
 
-        posturePill.textContent = 'Postura: Em pé';
-        posturePill.className = 'badge mono';
+        posturePill.innerHTML = '<span class="pill-dot"></span>Postura: Em pé';
+        posturePill.className = 'pill';
         captionText.textContent = 'PORCA EM PÉ (LEVANTADA PARA COMER) • PRONTA PARA VOLTAR A DEITAR';
-        feedbackBox.innerHTML = '<strong>1. Porca em pé:</strong> leitãozinho próximo à área central. Ao tocar em <strong>2. Voltar a Deitar</strong>, o jato será acionado.';
+        feedbackBox.innerHTML = '<strong>Porca em pé:</strong> leitãozinho próximo à região central da baia. Ao tocar em <strong>2. Voltar a Deitar</strong>, o sistema detecta a descida e dispara o jato.';
       }
 
       function setSowLying() {
@@ -754,14 +1220,14 @@
         legsStanding.style.transform = 'scaleY(0.3) translateY(25px)';
         legsLying.style.opacity = '1';
 
-        posturePill.textContent = 'Postura: Deitada';
-        posturePill.className = 'badge is-safe mono';
+        posturePill.innerHTML = '<span class="pill-dot"></span>Postura: Deitada';
+        posturePill.className = 'pill is-safe';
         captionText.textContent = 'PORCA DEITANDO • JATO DE AR ACIONADO • LEITÃO NA ZONA SEGURA';
 
         if (wasStanding) {
-          fireAirJet('<strong>2. Risco detectado ao deitar:</strong> válvula pneumática acionada! O jato de ar deslocou o leitãozinho para a <strong>Zona Segura</strong> antes do esmagamento.');
+          fireAirJet('<strong>Risco detectado ao deitar:</strong> válvula pneumática acionada! O jato de ar conduziu o leitãozinho para a <strong>Zona Segura</strong> antes do esmagamento.');
         } else {
-          fireAirJet('<strong>Porca já deitada:</strong> pulso preventivo de ar acionado para manter o leitãozinho na <strong>Zona Segura</strong>.');
+          fireAirJet('<strong>Pulso preventivo:</strong> jato de ar acionado para manter o leitãozinho protegido na <strong>Zona Segura</strong>.');
         }
       }
 
@@ -776,7 +1242,7 @@
       });
 
       document.getElementById('btnTriggerJet').addEventListener('click', () => {
-        fireAirJet('<strong>Disparo manual:</strong> relé GPIO acionou a válvula pneumática e afastou o leitãozinho para a <strong>Zona Segura</strong>.');
+        fireAirJet('<strong>Disparo manual:</strong> relé GPIO acionou a válvula pneumática e deslocou o leitãozinho para a <strong>Zona Segura</strong>.');
       });
 
       const autoBtn = document.getElementById('btnAutoDemo');
@@ -788,6 +1254,7 @@
           autoBtn.textContent = 'Ciclo Automático';
         }
       }
+
 
       autoBtn.addEventListener('click', () => {
         if (autoInterval) {
@@ -812,50 +1279,7 @@
         setSowStanding();
       });
 
-      let standingSamples = 0;
-      let lyingSamples = 0;
-      let testsRun = 0;
-
-      const elStanding = document.getElementById('sessionStandingCount');
-      const elLying = document.getElementById('sessionLyingCount');
-      const elTests = document.getElementById('sessionTestsCount');
-      const elConf = document.getElementById('sessionConfidenceVal');
-      const trainingLog = document.getElementById('trainingLogBox');
-
-      function updateTrainingUI(msg) {
-        elStanding.textContent = standingSamples;
-        elLying.textContent = lyingSamples;
-        elTests.textContent = testsRun;
-        if (msg) trainingLog.innerHTML = msg;
-      }
-
-      document.getElementById('btnTrainStanding').addEventListener('click', () => {
-        standingSamples++;
-        updateTrainingUI(`<strong>+1 amostra registrada:</strong> Porca em pé (total local: ${standingSamples}).`);
-      });
-
-      document.getElementById('btnTrainLying').addEventListener('click', () => {
-        lyingSamples++;
-        updateTrainingUI(`<strong>+1 amostra registrada:</strong> Porca deitada (total local: ${lyingSamples}).`);
-      });
-
-      document.getElementById('btnTestPosture').addEventListener('click', () => {
-        testsRun++;
-        const total = standingSamples + lyingSamples;
-        const baseConf = total === 0 ? 78.5 : Math.min(98.4, 84.0 + total * 2.1);
-        elConf.textContent = baseConf.toFixed(1).replace('.', ',') + '%';
-        const labelPosture = sowPosture === 'standing' ? 'Porca em pé' : 'Porca deitada';
-        updateTrainingUI(`<strong>Teste #${testsRun}:</strong> classe detectada <strong>${labelPosture}</strong> + <strong>Leitão</strong> (confiança: <strong>${elConf.textContent}</strong>).`);
-      });
-
-      document.getElementById('btnResetTraining').addEventListener('click', () => {
-        standingSamples = 0;
-        lyingSamples = 0;
-        testsRun = 0;
-        elConf.textContent = '—';
-        updateTrainingUI('Sessão local zerada.');
-      });
-
+      // Toast e cópia do link do Instagram
       const toastEl = document.getElementById('toastBanner');
       let toastTimer = null;
 
@@ -881,4 +1305,3 @@
   </script>
 </body>
 </html>
-
