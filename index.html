@@ -46,9 +46,7 @@
       --shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -65,14 +63,8 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    a {
-      color: inherit;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
 
     button:focus-visible,
     a:focus-visible {
@@ -102,12 +94,7 @@
       gap: 24px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 
     .brand-mark {
       width: 42px;
@@ -121,23 +108,10 @@
       box-shadow: 0 8px 24px rgba(22, 131, 74, 0.22);
     }
 
-    .brand-name {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-    }
+    .brand-name { display: block; font-size: 15px; font-weight: 800; }
+    .brand-subtitle { display: block; color: var(--muted); font-size: 12px; }
 
-    .brand-subtitle {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .nav { display: flex; align-items: center; gap: 6px; }
 
     .nav a {
       padding: 9px 12px;
@@ -149,10 +123,7 @@
     }
 
     .nav a:hover,
-    .nav a.is-active {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+    .nav a.is-active { background: var(--primary-soft); color: var(--primary); }
 
     .theme-button,
     .button {
@@ -166,11 +137,7 @@
       transition: transform 0.15s ease, background 0.15s ease, border 0.15s ease;
     }
 
-    .theme-button {
-      width: 42px;
-      padding: 0;
-      font-size: 18px;
-    }
+    .theme-button { width: 42px; padding: 0; font-size: 18px; }
 
     .button {
       display: inline-flex;
@@ -182,30 +149,15 @@
     }
 
     .button:hover,
-    .theme-button:hover {
-      background: var(--surface-2);
-      border-color: var(--primary);
-    }
+    .theme-button:hover { background: var(--surface-2); border-color: var(--primary); }
 
     .button:active,
-    .theme-button:active {
-      transform: translateY(1px);
-    }
+    .theme-button:active { transform: translateY(1px); }
 
-    .button.primary {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
+    .button.primary { border-color: var(--primary); background: var(--primary); color: #fff; }
 
-    .section {
-      padding: 84px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section:last-child {
-      border-bottom: 0;
-    }
+    .section { padding: 84px 0; border-bottom: 1px solid var(--border); }
+    .section:last-child { border-bottom: 0; }
 
     .kicker {
       display: inline-flex;
@@ -220,20 +172,9 @@
       text-transform: uppercase;
     }
 
-    .kicker::before {
-      content: "";
-      width: 28px;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--primary);
-    }
+    .kicker::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--primary); }
 
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
+    h1, h2, h3, p { margin-top: 0; }
 
     h1 {
       max-width: 820px;
@@ -243,17 +184,8 @@
       letter-spacing: -0.055em;
     }
 
-    h2 {
-      margin-bottom: 18px;
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.12;
-      letter-spacing: -0.035em;
-    }
-
-    h3 {
-      margin-bottom: 12px;
-      font-size: 18px;
-    }
+    h2 { margin-bottom: 18px; font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -0.035em; }
+    h3 { margin-bottom: 12px; font-size: 18px; }
 
     .lead {
       max-width: 760px;
@@ -262,17 +194,41 @@
       font-size: clamp(17px, 2vw, 20px);
     }
 
-    .hero-actions,
-    .controls,
-    .status-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .problem-highlight {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin: 30px 0 38px;
     }
 
-    .hero-actions {
-      margin-bottom: 44px;
+    .problem-card {
+      min-height: 190px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 28px;
     }
+
+    .problem-card.danger {
+      border-color: color-mix(in srgb, var(--danger) 25%, var(--border));
+      background: linear-gradient(135deg, var(--surface), var(--danger-soft));
+    }
+
+    .problem-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--danger);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 34px;
+    }
+
+    .problem-card p { margin: 0; color: var(--muted); }
+
+    .hero-actions,
+    .controls,
+    .status-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-actions { margin-bottom: 44px; }
 
     .stats {
       display: grid;
@@ -284,15 +240,8 @@
       overflow: hidden;
     }
 
-    .stat {
-      min-height: 150px;
-      padding: 28px;
-      border-right: 1px solid var(--border);
-    }
-
-    .stat:last-child {
-      border-right: 0;
-    }
+    .stat { min-height: 150px; padding: 28px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: 0; }
 
     .stat-value {
       display: block;
@@ -303,21 +252,10 @@
       font-weight: 700;
     }
 
-    .stat-label {
-      display: block;
-      font-weight: 700;
-    }
+    .stat-label { display: block; font-weight: 700; }
+    .stat-note { color: var(--muted); font-size: 12px; }
 
-    .stat-note {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
     .card {
       border: 1px solid var(--border);
@@ -327,28 +265,11 @@
       padding: 26px;
     }
 
-    .card p,
-    .card ul {
-      color: var(--muted);
-    }
+    .card p, .card ul { color: var(--muted); }
+    .card ul, .text-list { margin: 0; padding-left: 20px; }
+    .card li, .text-list li { margin-bottom: 9px; }
 
-    .card ul,
-    .text-list {
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    .card li,
-    .text-list li {
-      margin-bottom: 9px;
-    }
-
-    .architecture {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 30px;
-    }
+    .architecture { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
 
     .architecture-item {
       min-height: 128px;
@@ -381,10 +302,7 @@
       font-weight: 800;
     }
 
-    .status.pending {
-      background: var(--surface-2);
-      color: var(--muted);
-    }
+    .status.pending { background: var(--surface-2); color: var(--muted); }
 
     .table-wrap {
       overflow-x: auto;
@@ -393,28 +311,10 @@
       background: var(--surface);
     }
 
-    table {
-      width: 100%;
-      min-width: 500px;
-      border-collapse: collapse;
-    }
-
-    th,
-    td {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: 0;
-    }
+    table { width: 100%; min-width: 500px; border-collapse: collapse; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    tbody tr:last-child td { border-bottom: 0; }
 
     .simulation {
       margin-top: 32px;
@@ -425,13 +325,7 @@
       padding: 24px;
     }
 
-    .simulation-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
+    .simulation-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
 
     .stage {
       overflow: hidden;
@@ -440,11 +334,7 @@
       background: #171d1a;
     }
 
-    .stage svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    .stage svg { display: block; width: 100%; height: auto; }
 
     .simulation-foot {
       display: flex;
@@ -454,22 +344,11 @@
       margin-top: 16px;
     }
 
-    #jetCounterValue {
-      color: var(--primary);
-      font-family: "JetBrains Mono", monospace;
-    }
+    #jetCounterValue { color: var(--primary); font-family: "JetBrains Mono", monospace; }
 
-    #feedback {
-      min-height: 48px;
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    #feedback { min-height: 48px; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
 
-    .team {
-      display: grid;
-      gap: 12px;
-    }
+    .team { display: grid; gap: 12px; }
 
     .person {
       padding: 18px;
@@ -478,24 +357,10 @@
       background: var(--surface);
     }
 
-    .person strong,
-    .person span,
-    .person a {
-      display: block;
-    }
+    .person strong, .person span, .person a { display: block; }
+    .person span, .person a { color: var(--muted); font-size: 13px; }
 
-    .person span,
-    .person a {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .footer {
-      padding: 28px 0;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
+    .footer { padding: 28px 0; color: var(--muted); font-size: 13px; text-align: center; }
 
     .toast {
       position: fixed;
@@ -513,97 +378,38 @@
       transition: 0.2s ease;
     }
 
-    .toast.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 860px) {
-      .header-inner {
-        min-height: 68px;
-      }
-
-      .brand-subtitle,
-      .nav {
-        display: none;
-      }
-
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .stat:nth-child(2) {
-        border-right: 0;
-      }
-
-      .stat:nth-child(-n + 2) {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .architecture {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .header-inner { min-height: 68px; }
+      .brand-subtitle, .nav { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--border); }
+      .architecture { grid-template-columns: repeat(2, 1fr); }
+      .problem-highlight { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
-      .container {
-        width: min(100% - 28px, 1120px);
-      }
-
-      .section {
-        padding: 58px 0;
-      }
-
-      h1 {
-        font-size: 38px;
-      }
-
-      .grid-2,
-      .architecture {
-        grid-template-columns: 1fr;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .stat,
-      .stat:nth-child(2) {
+      .container { width: min(100% - 28px, 1120px); }
+      .section { padding: 58px 0; }
+      h1 { font-size: 38px; }
+      .grid-2, .architecture { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stat, .stat:nth-child(2) {
         min-height: auto;
         border-right: 0;
         border-bottom: 1px solid var(--border);
       }
-
-      .stat:last-child {
-        border-bottom: 0;
-      }
-
-      .simulation-head,
-      .simulation-foot {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .controls {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      .button {
-        width: 100%;
-      }
+      .stat:last-child { border-bottom: 0; }
+      .simulation-head, .simulation-foot { align-items: stretch; flex-direction: column; }
+      .controls { display: grid; grid-template-columns: 1fr; }
+      .button { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -635,37 +441,49 @@
   <main id="top">
     <section class="section" id="problematica">
       <div class="container">
-        <span class="kicker">01 / Problemática</span>
-        <h1>Esmagamento de leitões na suinocultura neonatal</h1>
+        <span class="kicker">01 / O problema em primeiro plano</span>
+        <h1>Leitões esmagados são uma perda evitável no sistema de maternidade</h1>
         <p class="lead">
-          Um sistema inteligente para reconhecer o movimento da matriz, antecipar o risco e reduzir acidentes em baias de maternidade.
+          Quando a matriz muda de postura ou deita sobre os filhotes, segundos podem separar o comportamento normal de um acidente grave.
         </p>
+
+        <div class="problem-highlight">
+          <article class="problem-card danger">
+            <strong>33,8–55%</strong>
+            <h3>das mortes ocorrem no período pré-desmame</h3>
+            <p>A taxa varia conforme manejo, instalações e características do sistema produtivo.</p>
+          </article>
+          <article class="problem-card">
+            <h3>O desafio</h3>
+            <p>Antecipar o movimento da porca e afastar o leitão antes que o risco se torne uma fatalidade.</p>
+          </article>
+        </div>
 
         <div class="hero-actions">
           <a class="button primary" href="#dados">Ver demonstração</a>
-          <a class="button" href="#projeto">Conhecer o projeto</a>
+          <a class="button" href="#projeto">Conhecer a solução</a>
         </div>
 
         <div class="stats">
           <div class="stat">
-            <span class="stat-value">33,8–55%</span>
-            <span class="stat-label">Mortes no pré-desmame</span>
-            <span class="stat-note">Varia conforme o sistema</span>
+            <span class="stat-value">Movimento</span>
+            <span class="stat-label">Mudança de postura</span>
+            <span class="stat-note">Principal situação analisada</span>
           </div>
           <div class="stat">
-            <span class="stat-value">2º lugar</span>
-            <span class="stat-label">Produtor no Brasil</span>
-            <span class="stat-note">Paraná</span>
+            <span class="stat-value">Segundos</span>
+            <span class="stat-label">Tempo de resposta</span>
+            <span class="stat-note">Detecção antes da fatalidade</span>
           </div>
           <div class="stat">
-            <span class="stat-value">~950 mil</span>
-            <span class="stat-label">Maior rebanho nacional</span>
-            <span class="stat-note">Toledo, Paraná</span>
+            <span class="stat-value">Jato de ar</span>
+            <span class="stat-label">Ação preventiva</span>
+            <span class="stat-note">Afastamento do leitão</span>
           </div>
           <div class="stat">
             <span class="stat-value">Laboratório</span>
             <span class="stat-label">Estágio atual</span>
-            <span class="stat-note">Validação simulada</span>
+            <span class="stat-note">Validação controlada</span>
           </div>
         </div>
       </div>
@@ -693,9 +511,7 @@
 
           <article class="card">
             <h3>Validação em ambiente controlado</h3>
-            <p>
-              Os testes são realizados em maquete instrumentada com câmera, sistema pneumático e modelos sintéticos em escala.
-            </p>
+            <p>Os testes são realizados em maquete instrumentada com câmera, sistema pneumático e modelos sintéticos em escala.</p>
             <ul>
               <li>Matriz impressa em plotter.</li>
               <li>Leitão impresso em 3D.</li>
@@ -705,30 +521,12 @@
         </div>
 
         <div class="architecture">
-          <div class="architecture-item">
-            <div class="architecture-head"><span>01 • CÂMERA</span><span class="status">Ativo</span></div>
-            <strong>Intelbras VIP 1230</strong>
-          </div>
-          <div class="architecture-item">
-            <div class="architecture-head"><span>02 • PROCESSAMENTO</span><span class="status">Ativo</span></div>
-            <strong>Raspberry Pi + YOLO11n</strong>
-          </div>
-          <div class="architecture-item">
-            <div class="architecture-head"><span>03 • RISCO</span><span class="status">Ativo</span></div>
-            <strong>Postura + zona + tempo</strong>
-          </div>
-          <div class="architecture-item">
-            <div class="architecture-head"><span>04 • ATUAÇÃO</span><span class="status">Ativo</span></div>
-            <strong>Relé + válvula pneumática</strong>
-          </div>
-          <div class="architecture-item">
-            <div class="architecture-head"><span>05 • JATO</span><span class="status pending">Montagem</span></div>
-            <strong>Teste em maquete</strong>
-          </div>
-          <div class="architecture-item">
-            <div class="architecture-head"><span>06 • VALIDAÇÃO</span><span class="status pending">Pendente</span></div>
-            <strong>Aguardando teste real</strong>
-          </div>
+          <div class="architecture-item"><div class="architecture-head"><span>01 • CÂMERA</span><span class="status">Ativo</span></div><strong>Intelbras VIP 1230</strong></div>
+          <div class="architecture-item"><div class="architecture-head"><span>02 • PROCESSAMENTO</span><span class="status">Ativo</span></div><strong>Raspberry Pi + YOLO11n</strong></div>
+          <div class="architecture-item"><div class="architecture-head"><span>03 • RISCO</span><span class="status">Ativo</span></div><strong>Postura + zona + tempo</strong></div>
+          <div class="architecture-item"><div class="architecture-head"><span>04 • ATUAÇÃO</span><span class="status">Ativo</span></div><strong>Relé + válvula pneumática</strong></div>
+          <div class="architecture-item"><div class="architecture-head"><span>05 • JATO</span><span class="status pending">Montagem</span></div><strong>Teste em maquete</strong></div>
+          <div class="architecture-item"><div class="architecture-head"><span>06 • VALIDAÇÃO</span><span class="status pending">Pendente</span></div><strong>Aguardando teste real</strong></div>
         </div>
       </div>
     </section>
@@ -737,9 +535,7 @@
       <div class="container">
         <span class="kicker">03 / Dados e Simulação</span>
         <h2>Métricas do modelo e demonstração</h2>
-        <p class="lead">
-          Modelo YOLO11n pré-treinado, com 60 épocas e imagens de 480 px.
-        </p>
+        <p class="lead">Modelo YOLO11n pré-treinado, com 60 épocas e imagens de 480 px.</p>
 
         <div class="stats">
           <div class="stat"><span class="stat-value">0,941</span><span class="stat-label">Precisão</span></div>
@@ -750,14 +546,7 @@
 
         <div class="table-wrap" style="margin-top:24px">
           <table>
-            <thead>
-              <tr>
-                <th>Classe</th>
-                <th>Detectados</th>
-                <th>Perdidos</th>
-                <th>Recall</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Classe</th><th>Detectados</th><th>Perdidos</th><th>Recall</th></tr></thead>
             <tbody>
               <tr><td><strong>Porca</strong></td><td>223 de 231</td><td>8</td><td><strong>96,5%</strong></td></tr>
               <tr><td><strong>Leitão</strong></td><td>1249 de 1367</td><td>116</td><td><strong>91,4%</strong></td></tr>
@@ -778,8 +567,23 @@
           </div>
 
           <div class="stage">
-            <svg viewBox="0 0 760 280" role="img" aria-label="Simulação da porca deitando e acionamento do jato de ar">
-              <rect x="6" y="6" width="748" height="268" rx="12" fill="#171d1a"/>
+            <svg viewBox="0 0 760 280" role="img" aria-label="Simulação realista da porca deitando e acionamento do jato de ar">
+              <defs>
+                <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#202b26"/><stop offset="1" stop-color="#131915"/>
+                </linearGradient>
+                <radialGradient id="pigSkin" cx="38%" cy="30%" r="75%">
+                  <stop offset="0" stop-color="#f0b59d"/><stop offset="0.72" stop-color="#d9937a"/><stop offset="1" stop-color="#b96f58"/>
+                </radialGradient>
+                <radialGradient id="pigletSkin" cx="38%" cy="28%" r="75%">
+                  <stop offset="0" stop-color="#f7cbb8"/><stop offset="0.75" stop-color="#eca58d"/><stop offset="1" stop-color="#ca816b"/>
+                </radialGradient>
+                <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#050807" flood-opacity=".5"/>
+                </filter>
+              </defs>
+
+              <rect x="6" y="6" width="748" height="268" rx="12" fill="url(#floor)"/>
               <line x1="20" y1="224" x2="740" y2="224" stroke="#536158" stroke-width="2" stroke-dasharray="7 7"/>
               <rect x="565" y="138" width="152" height="76" rx="10" fill="#19352b" stroke="#43c47a"/>
               <text x="641" y="168" fill="#a7ecc4" font-size="12" text-anchor="middle" font-weight="700">ZONA SEGURA</text>
@@ -790,29 +594,53 @@
               </g>
 
               <g id="airPlume" opacity="0">
-                <polygon points="92,169 330,132 330,206" fill="#43c47a" opacity=".25"/>
+                <polygon points="92,169 330,132 330,206" fill="#43c47a" opacity=".22"/>
                 <line x1="98" y1="169" x2="322" y2="169" stroke="#8ae5af" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 8"/>
               </g>
 
-              <g id="sow" style="transform-origin:256px 144px">
+              <g id="sow" style="transform-origin:256px 160px" filter="url(#softShadow)">
                 <g id="legs">
-                  <rect x="182" y="176" width="16" height="48" rx="6" fill="#c98d75"/>
-                  <rect x="212" y="176" width="16" height="48" rx="6" fill="#b87862"/>
-                  <rect x="292" y="176" width="16" height="48" rx="6" fill="#c98d75"/>
-                  <rect x="322" y="176" width="16" height="48" rx="6" fill="#b87862"/>
+                  <path d="M174 181 Q168 202 170 220 L184 220 Q188 202 190 181Z" fill="#b96f58" stroke="#754331" stroke-width="1.5"/>
+                  <path d="M218 180 Q214 201 216 220 L230 220 Q234 201 232 178Z" fill="#c98167" stroke="#754331" stroke-width="1.5"/>
+                  <path d="M291 180 Q287 201 289 220 L303 220 Q307 201 305 178Z" fill="#b96f58" stroke="#754331" stroke-width="1.5"/>
+                  <path d="M333 178 Q329 199 331 218 L345 218 Q349 199 347 176Z" fill="#c98167" stroke="#754331" stroke-width="1.5"/>
                 </g>
-                <ellipse cx="256" cy="144" rx="102" ry="44" fill="#d89e86" stroke="#6e3525" stroke-width="2"/>
-                <ellipse cx="356" cy="142" rx="34" ry="26" fill="#d89e86" stroke="#6e3525" stroke-width="2"/>
-                <ellipse cx="388" cy="148" rx="13" ry="10" fill="#f8d2c6" stroke="#6e3525"/>
-                <circle cx="362" cy="133" r="3" fill="#24120d"/>
-                <text x="256" y="149" fill="#471a0f" font-size="14" font-weight="700" text-anchor="middle">Porca</text>
+
+                <path d="M154 154 C170 118 215 101 280 105 C322 107 350 125 361 145 C373 167 357 190 318 198 C265 207 205 198 166 183 C152 177 147 166 154 154Z" fill="url(#pigSkin)" stroke="#774936" stroke-width="2"/>
+
+                <path d="M333 112 C362 101 386 116 397 137 C404 153 397 171 381 180 C366 188 347 181 337 164 C328 149 328 129 333 112Z" fill="url(#pigSkin)" stroke="#774936" stroke-width="2"/>
+
+                <path d="M377 118 C367 101 354 98 348 106 C343 114 353 130 365 134Z" fill="#d28a72" stroke="#774936" stroke-width="1.5"/>
+                <path d="M385 116 C399 105 412 109 411 119 C410 129 398 137 390 134Z" fill="#d28a72" stroke="#774936" stroke-width="1.5"/>
+
+                <ellipse cx="401" cy="151" rx="20" ry="17" fill="#dfa590" stroke="#774936" stroke-width="2"/>
+                <ellipse cx="407" cy="153" rx="8" ry="6" fill="#e8bba8" stroke="#774936"/>
+                <circle cx="404" cy="151" r="1.5" fill="#3c241b"/><circle cx="412" cy="151" r="1.5" fill="#3c241b"/>
+                <circle cx="368" cy="137" r="3.5" fill="#321d16"/>
+                <circle cx="369" cy="136" r="1" fill="#fff"/>
+
+                <path d="M194 124 C215 116 244 114 273 118" fill="none" stroke="#f1b7a2" stroke-width="3" opacity=".35"/>
+                <path d="M172 186 Q223 202 277 199" fill="none" stroke="#a85f49" stroke-width="2" opacity=".45"/>
               </g>
 
-              <g id="piglet" style="transform-origin:474px 184px">
-                <ellipse cx="474" cy="184" rx="38" ry="20" fill="#efb39f" stroke="#6e3525" stroke-width="2"/>
-                <circle cx="512" cy="180" r="15" fill="#efb39f" stroke="#6e3525" stroke-width="2"/>
-                <ellipse cx="525" cy="183" rx="7" ry="5" fill="#fae0d7"/>
-                <text x="474" y="188" fill="#471a0f" font-size="10" font-weight="700" text-anchor="middle">Leitão</text>
+              <g id="piglet" style="transform-origin:474px 184px" filter="url(#softShadow)">
+                <ellipse cx="474" cy="184" rx="42" ry="25" fill="url(#pigletSkin)" stroke="#80503e" stroke-width="2"/>
+                <ellipse cx="438" cy="181" rx="21" ry="20" fill="url(#pigletSkin)" stroke="#80503e" stroke-width="2"/>
+                <ellipse cx="425" cy="177" rx="13" ry="8" fill="#efb79f" stroke="#80503e" stroke-width="1.5"/>
+
+                <path d="M443 163 C435 151 427 149 423 157 C419 165 429 175 438 174Z" fill="#eaa28b" stroke="#80503e" stroke-width="1.5"/>
+                <path d="M449 162 C458 151 467 155 466 164 C465 173 455 177 449 172Z" fill="#eaa28b" stroke="#80503e" stroke-width="1.5"/>
+
+                <circle cx="431" cy="172" r="3" fill="#321d16"/>
+                <circle cx="432" cy="171" r="1" fill="#fff"/>
+                <ellipse cx="417" cy="179" rx="5" ry="3" fill="#f8d2c1" stroke="#80503e"/>
+                <circle cx="415" cy="179" r=".8" fill="#80503e"/><circle cx="419" cy="179" r=".8" fill="#80503e"/>
+
+                <path d="M452 208 Q448 218 456 220 L462 220 Q464 211 461 207Z" fill="#ca816b" stroke="#80503e" stroke-width="1.5"/>
+                <path d="M492 208 Q488 218 496 220 L502 220 Q504 211 501 207Z" fill="#ca816b" stroke="#80503e" stroke-width="1.5"/>
+                <path d="M510 174 Q524 166 531 174 Q537 184 522 190Z" fill="#a95f4a" stroke="#80503e" stroke-width="1.5"/>
+
+                <path d="M442 192 Q474 203 503 194" fill="none" stroke="#c57b63" stroke-width="2" opacity=".4"/>
               </g>
             </svg>
           </div>
@@ -840,40 +668,22 @@
 
         <div class="grid-2">
           <div class="team">
-            <div class="person">
-              <strong>Murilo Dalla Barba Temporini</strong>
-              <span>Participante do projeto</span>
-              <a href="mailto:20261ac0080032@estudantes.ifpr.edu.br">20261ac0080032@estudantes.ifpr.edu.br</a>
-            </div>
-            <div class="person">
-              <strong>Pedro Miguel Kliemann</strong>
-              <span>Participante do projeto</span>
-              <a href="mailto:20261ac0080061@estudantes.ifpr.edu.br">20261ac0080061@estudantes.ifpr.edu.br</a>
-            </div>
-            <div class="person">
-              <strong>Mestre Sergio Ricardo Ferrazoli</strong>
-              <span>Coordenador</span>
-            </div>
+            <div class="person"><strong>Murilo Dalla Barba Temporini</strong><span>Participante do projeto</span><a href="mailto:20261ac0080032@estudantes.ifpr.edu.br">20261ac0080032@estudantes.ifpr.edu.br</a></div>
+            <div class="person"><strong>Pedro Miguel Kliemann</strong><span>Participante do projeto</span><a href="mailto:20261ac0080061@estudantes.ifpr.edu.br">20261ac0080061@estudantes.ifpr.edu.br</a></div>
+            <div class="person"><strong>Mestre Sergio Ricardo Ferrazoli</strong><span>Coordenador</span></div>
           </div>
 
           <article class="card">
             <h3>Instituição</h3>
-            <p>
-              Projeto desenvolvido no IFPR — Campus Assis Chateaubriand, no âmbito do IF TECH e IFAGROTECH 2026.
-            </p>
-            <a class="button" href="https://www.instagram.com/projeto_pig_ifpr" target="_blank" rel="noopener noreferrer">
-              Abrir Instagram
-            </a>
+            <p>Projeto desenvolvido no IFPR — Campus Assis Chateaubriand, no âmbito do IF TECH e IFAGROTECH 2026.</p>
+            <a class="button" href="https://www.instagram.com/projeto_pig_ifpr" target="_blank" rel="noopener noreferrer">Abrir Instagram</a>
           </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">Projeto Pig • IFPR Campus Assis Chateaubriand • 2026</div>
-  </footer>
-
+  <footer class="footer"><div class="container">Projeto Pig • IFPR Campus Assis Chateaubriand • 2026</div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -885,10 +695,7 @@
       root.dataset.theme = theme;
       localStorage.setItem("projeto-pig-theme", theme);
       themeIcon.textContent = theme === "dark" ? "☀" : "☾";
-      themeToggle.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"
-      );
+      themeToggle.setAttribute("aria-label", theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro");
     }
 
     const savedTheme = localStorage.getItem("projeto-pig-theme");
@@ -911,7 +718,6 @@
           });
         });
       }, { rootMargin: "-35% 0px -55%", threshold: 0 });
-
       sections.forEach(section => observer.observe(section));
     }
 
@@ -924,14 +730,12 @@
     const feedback = document.getElementById("feedback");
     const jetCounterValue = document.getElementById("jetCounterValue");
 
-    let isLying = false;
     let jetCount = 0;
     let jetTimer = null;
     let autoTimer = null;
     let isAuto = false;
 
     function setPosture(lying) {
-      isLying = lying;
       sow.style.transition = "transform 0.65s cubic-bezier(.2,.8,.2,1)";
       piglet.style.transition = "transform 0.55s cubic-bezier(.2,.8,.2,1)";
       legs.style.transition = "opacity 0.35s ease";
@@ -990,9 +794,12 @@
       clearInterval(autoTimer);
       isAuto = false;
       document.getElementById("autoButton").setAttribute("aria-pressed", "false");
+      document.getElementById("autoButton").textContent = "Ciclo automático";
       stopJet();
       setPosture(false);
       piglet.style.transform = "translate(0, 0)";
+      jetCount = 0;
+      jetCounterValue.textContent = "0";
       feedback.textContent = "Simulação reiniciada.";
     });
 
