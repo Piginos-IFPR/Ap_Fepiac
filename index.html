@@ -13,7 +13,7 @@
   <style>
     :root { --bg:#f5f7f6; --surface:#fff; --surface-2:#edf2ef; --text:#17201c; --muted:#66736d; --border:#d6dfda; --primary:#16834a; --primary-soft:#dff3e7; --danger:#b42318; --danger-soft:#fee4e2; --header:rgba(245,247,246,.92); --shadow:0 12px 34px rgba(23,32,28,.08); --radius:18px; }
     html[data-theme="dark"] { --bg:#0d1210; --surface:#131917; --surface-2:#1a211e; --text:#edf5f1; --muted:#a3b0aa; --border:#303a35; --primary:#43c47a; --primary-soft:rgba(67,196,122,.14); --danger:#fda4af; --danger-soft:rgba(244,63,94,.14); --header:rgba(13,18,16,.92); --shadow:0 18px 38px rgba(0,0,0,.24); }
-    * { box-sizing:border-box; }
+    *, *::before, *::after { box-sizing:border-box; }
     html { scroll-behavior:smooth; scroll-padding-top:110px; }
     body { margin:0; min-width:280px; background:var(--bg); color:var(--text); font-family:"Inter",sans-serif; line-height:1.65; transition:.25s; }
     a { color:inherit; }
@@ -170,18 +170,31 @@
               <circle cx="440" cy="124" r="1.5" fill="#fff"/><circle cx="440" cy="174" r="1.5" fill="#fff"/>
             </g>
 
-            <!-- Leitão visto de cima, com corpo ovalado, cabeça e orelhas -->
-            <g id="piglet" style="transform-origin:520px 151px" filter="url(#shadow)">
-              <ellipse cx="520" cy="151" rx="55" ry="38" fill="url(#pigletSkin)" stroke="#80503e" stroke-width="2.5"/>
-              <ellipse cx="570" cy="151" rx="31" ry="29" fill="url(#pigletSkin)" stroke="#80503e" stroke-width="2.5"/>
-              <ellipse cx="596" cy="151" rx="15" ry="13" fill="#edb69f" stroke="#80503e" stroke-width="2"/>
-              <circle cx="598" cy="147" r="2" fill="#4b2a20"/><circle cx="598" cy="155" r="2" fill="#4b2a20"/>
-              <ellipse cx="574" cy="132" rx="13" ry="8" fill="#eaa18a" stroke="#80503e" stroke-width="1.5" transform="rotate(-18 574 132)"/>
-              <ellipse cx="574" cy="170" rx="13" ry="8" fill="#eaa18a" stroke="#80503e" stroke-width="1.5" transform="rotate(18 574 170)"/>
-              <ellipse cx="548" cy="151" rx="4" ry="4" fill="#43251b"/>
-              <circle cx="549" cy="150" r="1" fill="#fff"/>
-              <path d="M495 117Q512 108 530 114M495 185Q513 194 531 187" fill="none" stroke="#c9836d" stroke-width="2" opacity=".45"/>
-              <path d="M486 151C500 147 516 147 537 151" fill="none" stroke="#d99079" stroke-width="3" opacity=".35"/>
+            <!-- Leitão visto de cima, com corpo, cabeça, dois olhos laterais, focinho e orelhas -->
+            <g id="piglet" style="transform-origin:535px 151px" filter="url(#shadow)">
+              <!-- Corpo ovalado -->
+              <ellipse cx="515" cy="151" rx="48" ry="34" fill="url(#pigletSkin)" stroke="#80503e" stroke-width="2.5"/>
+              <path d="M485 124C502 112 528 112 544 123" fill="none" stroke="#c98369" stroke-width="2" opacity=".45"/>
+              <path d="M485 178C502 190 528 190 544 179" fill="none" stroke="#c98369" stroke-width="2" opacity=".45"/>
+              <path d="M482 151C500 148 522 148 542 151" fill="none" stroke="#f5c6b3" stroke-width="3" opacity=".35"/>
+
+              <!-- Cabeça -->
+              <ellipse cx="564" cy="151" rx="28" ry="27" fill="url(#pigletSkin)" stroke="#80503e" stroke-width="2.5"/>
+
+              <!-- Orelhas laterais -->
+              <ellipse cx="556" cy="126" rx="12" ry="7.5" fill="#eaa18a" stroke="#80503e" stroke-width="1.6" transform="rotate(-20 556 126)"/>
+              <ellipse cx="556" cy="176" rx="12" ry="7.5" fill="#eaa18a" stroke="#80503e" stroke-width="1.6" transform="rotate(20 556 176)"/>
+
+              <!-- Dois olhos nas laterais da cabeça -->
+              <ellipse cx="569" cy="135" rx="4.2" ry="3.2" fill="#342019"/>
+              <circle cx="570.2" cy="134" r="1.1" fill="#fff"/>
+              <ellipse cx="569" cy="167" rx="4.2" ry="3.2" fill="#342019"/>
+              <circle cx="570.2" cy="166" r="1.1" fill="#fff"/>
+
+              <!-- Focinho e narinas -->
+              <ellipse cx="591" cy="151" rx="12" ry="11" fill="#edb69f" stroke="#80503e" stroke-width="2"/>
+              <circle cx="594" cy="147.5" r="1.9" fill="#4b2a20"/>
+              <circle cx="594" cy="154.5" r="1.9" fill="#4b2a20"/>
             </g>
           </svg>
         </div>
